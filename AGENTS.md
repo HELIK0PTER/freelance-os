@@ -191,7 +191,7 @@ global mousemove listener in each layout file.
 }
 ```
 
-Mouse tracking script (add to **both** layout files: `(admin)/layout.tsx` and `(portal)/layout.tsx`):
+Mouse tracking script (add to **both** layout files: `developper/layout.tsx` and `portal/layout.tsx`):
 
 ```ts
 useEffect(() => {
@@ -291,10 +291,10 @@ Chaque ouverture/fermeture ou apparition dans le DOM **doit être animée**. Uti
 
 ## Architecture
 
-### Route groups
+### Route segments
 
-- `src/app/(admin)/` — Freelancer-facing dashboard (email/password auth). Modules: `dashboard`, `crm/clients`, `crm/contacts`, `projects`, `tickets`, `tasks`, `finances`, `prospection`, `side-projects`, `marketplace`.
-- `src/app/(portal)/portal/` — Client-facing portal (magic link auth only). Routes: `dashboard`, `submit` (new ticket), `tickets/[id]`, `projects`, `new-project`, `marketplace`.
+- `src/app/developper/` — Freelancer-facing dashboard (email/password auth). URL prefix: `/developper/`. Modules: `dashboard`, `crm/clients`, `crm/contacts`, `projects`, `tickets`, `tasks`, `finances`, `prospection`, `side-projects`, `marketplace`.
+- `src/app/portal/` — Client-facing portal (magic link auth only). URL prefix: `/portal/`. Routes: `submit` (new ticket), `tickets/[id]`, `projects`, `new-project`.
 - `src/app/api/auth/callback/route.ts` — Supabase OAuth/magic-link callback handler.
 
 ### Data layer
@@ -495,13 +495,12 @@ create table marketplace_offers (
 ```text
 src/
   app/
-    (admin)/
+    developper/                  <-- URL prefix: /developper/
       layout.tsx
       dashboard/page.tsx
 
       # MODULE CRM : Prospection et Gestion
       crm/
-        layout.tsx
         page.tsx                 <-- Vue d'ensemble CRM (KPIs)
         prospection/
           page.tsx               <-- Pipeline Kanban (Leads)
@@ -510,13 +509,14 @@ src/
         clients/
           page.tsx               <-- Liste des clients actifs
           [id]/page.tsx          <-- Vue client 360° (Projets, Factures, Contacts)
+        contacts/
+          page.tsx               <-- Liste des contacts
+          [id]/page.tsx          <-- Détail contact
         entreprises/
           page.tsx               <-- Annuaire des entités juridiques / Orgas
-          [id]/page.tsx          <-- Détail entreprise
 
       # MODULE PROJETS : Gestion par Buckets
-      projets/
-        layout.tsx
+      projects/
         page.tsx                 <-- Dashboard Projets
         idees/                   <-- Bucket : Phase idée / Développement perso
         actifs/                  <-- Bucket : En production / Clients
@@ -526,17 +526,23 @@ src/
       # MODULE MARKETPLACE : Collaboration & Cession
       marketplace/
         page.tsx                 <-- Appels d'offres et Cessions de devis
+        offres/                  <-- Offres et cessions de devis
         profils/                 <-- Annuaire des autres développeurs
 
+      tickets/page.tsx           <-- Gestion des tickets
+      tasks/page.tsx             <-- Gestion des tâches
       finances/page.tsx          <-- Revenus, commissions et facturation
+      side-projects/page.tsx     <-- Side projects wizard
+      profile/page.tsx           <-- Profil utilisateur
+      settings/page.tsx          <-- Paramètres
 
-    (portal)/
+    portal/                      <-- URL prefix: /portal/
       layout.tsx
-      portal/
-        dashboard/page.tsx       <-- Vue client
-        tickets/                 <-- Gestion des tickets (limite de 5 pour SaaS)
-        nouveau-projet/          <-- Formulaire de demande (Lead request)
-        marketplace/             <-- Recherche de devs par le client
+      page.tsx                   <-- Vue client (accueil portail)
+      submit/page.tsx            <-- Soumission de ticket
+      tickets/                   <-- Gestion des tickets (limite de 5 pour SaaS)
+      new-project/page.tsx       <-- Formulaire de demande (Lead request)
+      projects/page.tsx          <-- Projets du client
 
     api/
       auth/callback/route.ts

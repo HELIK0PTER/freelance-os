@@ -1,3 +1,20 @@
 {
-  "outputStyle": "Learning"
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc:*)",
+      "Bash(pnpm build:*)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(netstat -ano)",
+      "Bash(/tmp/plan_content.md:*)",
+      "Bash(cp /tmp/plan_content.md C:/Users/mathe/Codage/projets/freelance-os/.claude/plans/inherited-enchanting-cocoa-agent-a4d2b2d92cde4d101.md)",
+      "Bash(python3 -c \":*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(findstr :3000)",
+      "Bash(findstr LISTENING)",
+      "Bash(taskkill //PID 10120 //F)",
+      "Bash(npx next:*)",
+      "Bash(taskkill //PID 39888 //F)"
+    ]
+  },
+  "outputStyle": "Explanatory"
 }

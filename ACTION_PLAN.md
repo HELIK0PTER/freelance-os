@@ -1,53 +1,70 @@
-# Plan d'Action - Freelance OS
+# 🚀 Plan d'Action : Freelance OS & Ecosystem
 
-Ce document sert de feuille de route pour l'implémentation complète du projet. Chaque tâche peut être cochée au fur et à mesure de son avancement.
+## 1. Configuration Initiale & Core Backend
 
-## 1. Configuration Initiale et Base de Données
-- [ ] Vérifier la configuration de Supabase et les variables d'environnement (`.env.local`).
-- [ ] Exécuter et valider les migrations de la base de données (`001_initial_schema.sql`, `002_crm_refactor.sql`).
-- [ ] Mettre en place et vérifier les politiques RLS (Row Level Security) pour sécuriser l'accès aux tables.
-- [ ] Générer ou mettre à jour les types TypeScript de Supabase (`lib/supabase/types.ts`).
+- [x] **Database Refactor** : Mettre à jour le schéma Supabase (SQL) :
+  - [x] Ajouter la table `campaigns` (pour le cold outreach).
+  - [x] Ajouter la table `collaborations` (pour la cession de devis/projets).
+  - [x] Ajouter les champs `bucket` (ideas, active, archived) et `is_saas` à la table `projects`.
+  - [x] **Profils Utilisateurs** : Créer la table `public.profiles` et synchroniser avec `auth.users` via trigger.
+- [x] **RLS & Security** :
+  - [x] Configurer les politiques pour que les clients ne voient que leurs tickets.
+  - [x] Créer une fonction PostgreSQL pour vérifier le **quota de 5 tickets max** par email pour les projets SaaS.
+- [x] **Types & SDK** : Régénérer les types TypeScript (`pnpm supabase gen types...`).
 
-## 2. Authentification et Middleware
-- [ ] Configurer le `middleware.ts` pour protéger les routes `(admin)` et `(portal)`.
-- [ ] Finaliser la page de connexion (`/login/page.tsx`).
-- [ ] Gérer la redirection post-connexion (vers `/dashboard` ou `/portal/dashboard` selon le rôle de l'utilisateur).
-- [ ] Finaliser l'intégration du composant `AuthButton.tsx`.
+## 2. Design System : Glassmorphism (Pure Light)
 
-## 3. Dashboard Admin - Core CRM
-- [ ] Implémenter la vue principale du Dashboard Admin (`/dashboard`).
-- [ ] **Clients & Contacts**
-  - [ ] Compléter et lier `client-form-panel.tsx` avec `actions/clients.ts`.
-  - [ ] Compléter et lier `contact-form-panel.tsx` avec `actions/contacts.ts`.
-  - [ ] Implémenter la vue détaillée d'un client (`/crm/clients/[id]/page.tsx`).
-- [ ] **Projets**
-  - [ ] Compléter `project-form-panel.tsx` et le lier aux Server Actions.
-  - [ ] Implémenter la liste complète des projets et la vue détaillée d'un projet (`/projects/[id]/page.tsx`).
-- [ ] **Tâches**
-  - [ ] Finaliser `task-form-dialog.tsx`.
-  - [ ] Développer l'interface de gestion des tâches (Kanban ou vue liste) dans `/tasks/page.tsx`.
-- [ ] **Finances**
-  - [ ] Finaliser `finance-form-dialog.tsx`.
-  - [ ] Mettre en place la logique de liaison des finances aux projets/clients (devis, factures).
-- [ ] **Prospection, Tickets & Side Projects**
-  - [ ] Finaliser `prospect-form-dialog.tsx`.
-  - [ ] Finaliser `ticket-form-dialog.tsx`.
-  - [ ] Développer la section des projets annexes (`/side-projects`).
+- [x] **Fondations Visuelles** :
+  - [x] Créer `src/components/ui/AmbientBackground.tsx` (orbes colorés).
+  - [x] Définir les variables CSS de verre (transparence, flou, bordures blanches) dans `globals.css`.
+- [x] **Effets Interactifs** :
+  - [x] Implémenter le script de tracking de souris pour l'effet `.glass-wet`.
+  - [x] Créer la base des **Right Panels** (panels coulissants) avec `framer-motion` pour remplacer les modales admin.
 
-## 4. Portail Client
-- [ ] Restreindre et sécuriser le layout du portail (`(portal)/layout.tsx`) pour les utilisateurs clients uniquement.
-- [ ] Créer la vue globale pour le client (`/portal/dashboard/page.tsx`).
-- [ ] Permettre au client de consulter ses projets (`/portal/projects/page.tsx`).
-- [ ] Mettre en place le formulaire de demande de nouveau projet (`/portal/new-project/page.tsx`).
-- [ ] Compléter le système de tickets pour le support client (`/portal/tickets` et `/portal/tickets/[id]`).
+## 3. Module CRM : Acquisition & Rétention
 
-## 5. UI / UX et Composants Shadcn
-- [ ] Connecter le système de notifications (Toasts) avec les retours des Server Actions via `hooks/use-toast.ts`.
-- [ ] Harmoniser le design global avec Tailwind CSS (couleurs, espacements).
-- [ ] Intégrer les états de chargement (fichiers `loading.tsx` ou composants Skeleton) pour une meilleure UX.
-- [ ] Gérer les affichages d'erreurs (fichiers `error.tsx` ou Empty States).
+- [x] **Prospection (`/crm/prospection`)** :
+  - [x] Vue Kanban pour le suivi des leads (Nouveau, Contacté, Relancé, Gagné).
+  - [x] Interface de gestion des **Vagues de campagnes** (Emails/Appels).
+  - [x] Action "Convertir en Client" : créer une fiche client et une entreprise automatiquement.
+- [x] **Clients & Entreprises (`/crm/clients`, `/crm/entreprises`)** :
+  - [x] Annuaire des entreprises (B2B).
+  - [x] Fiche client 360° : historique, contacts liés, et projets en cours.
 
-## 6. Tests, Revue et Déploiement
-- [ ] Tester les Server Actions principales.
-- [ ] S'assurer que le code respecte les standards (Linting, TypeScript sans erreurs).
-- [ ] (Optionnel) Nettoyer les fichiers de tests/brouillons et optimiser pour le déploiement de production.
+## 4. Module Projets : Gestion par "Buckets"
+
+- [x] **Navigation par État** :
+  - [x] **`/projets/idees`** : Dashboard pour les projets personnels et R&D (Bucket: `ideas`).
+  - [x] **`/projets/actifs`** : Dashboard pour les projets clients et SaaS live (Bucket: `active`).
+  - [x] **`/projets/archives`** : Historique des projets terminés.
+- [x] **Gestion Opérationnelle** :
+  - [x] Vue détaillée du projet : Kanban de tickets et liste de tâches (tasks).
+  - [x] Toggle SaaS : Activer/désactiver la limite de tickets pour ce projet.
+
+## 5. Marketplace & Collaboration
+
+- [x] **Cession de Devis** :
+  - [x] Interface permettant de proposer un lead/devis à un autre développeur du réseau.
+  - [x] Système d'acceptation et transfert de propriété du projet.
+- [x] **Économie Collaborative** :
+  - [x] Calcul et affichage de la commission (ex: 10% pour l'apporteur d'affaires).
+  - [x] Profils développeurs : affichage du portfolio pour validation avant cession.
+
+## 6. Portail Client (Portal)
+
+- [x] **Authentification** : Finaliser le flux Magic Link (Resend + Supabase Auth).
+- [x] **Support & Tickets** :
+  - [x] Interface de création de ticket simplifiée.
+  - [x] **Contrôle du quota** : Bloquer la création si 5 tickets sont déjà ouverts sur un projet SaaS.
+- [x] **Demande de Projet** : Formulaire de brief ("Nouveau Projet") qui injecte un lead dans le CRM admin.
+
+## 7. Finances & Finalisation
+
+- [x] **Dashboard Financier** :
+  - [x] Visualisation du CA (Projets vs Abonnements SaaS vs Commissions Marketplace).
+  - [x] Suivi des paiements en attente.
+- [x] **Automations** :
+  - [x] Emails de notification (Nouveau lead, Ticket résolu, Projet cédé).
+- [x] **Optimisation** :
+  - [x] Ajout des `loading.tsx` avec Skeletons glassmorphism.
+  - [x] Revue finale de l'accessibilité et du responsive.
