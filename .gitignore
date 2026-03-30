@@ -35,3 +35,7 @@ next-env.d.ts
 
 # scripts custom
 /scripts/
+
+#ai
+.agents
+.claude
