@@ -34,7 +34,7 @@ export async function createTaskAction(formData: FormData) {
   const { error } = await supabase.from('tasks').insert(parsed.data)
   if (error) return { error: { _form: [error.message] } }
 
-  revalidatePath('/tasks')
+  revalidatePath('/developper/tasks')
   return { success: true }
 }
 
@@ -47,7 +47,7 @@ export async function updateTaskAction(id: string, formData: FormData) {
   const { error } = await supabase.from('tasks').update(parsed.data).eq('id', id)
   if (error) return { error: { _form: [error.message] } }
 
-  revalidatePath('/tasks')
+  revalidatePath('/developper/tasks')
   return { success: true }
 }
 
@@ -56,7 +56,7 @@ export async function updateTaskStatusAction(id: string, status: string) {
   const { error } = await supabase.from('tasks').update({ status }).eq('id', id)
   if (error) return { error: error.message }
 
-  revalidatePath('/tasks')
+  revalidatePath('/developper/tasks')
   return { success: true }
 }
 
@@ -65,6 +65,6 @@ export async function deleteTaskAction(id: string) {
   const { error } = await supabase.from('tasks').delete().eq('id', id)
   if (error) return { error: error.message }
 
-  revalidatePath('/tasks')
+  revalidatePath('/developper/tasks')
   return { success: true }
 }

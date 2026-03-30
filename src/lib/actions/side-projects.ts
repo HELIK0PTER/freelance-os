@@ -34,7 +34,7 @@ export async function createSideProjectAction(data: Record<string, unknown>) {
   const { error } = await supabase.from('side_projects').insert(parsed.data)
   if (error) return { error: { _form: [error.message] } }
 
-  revalidatePath('/side-projects')
+  revalidatePath('/developper/side-projects')
   return { success: true }
 }
 
@@ -46,7 +46,7 @@ export async function updateSideProjectAction(id: string, data: Record<string, u
   const { error } = await supabase.from('side_projects').update(parsed.data).eq('id', id)
   if (error) return { error: { _form: [error.message] } }
 
-  revalidatePath('/side-projects')
+  revalidatePath('/developper/side-projects')
   return { success: true }
 }
 
@@ -55,6 +55,6 @@ export async function deleteSideProjectAction(id: string) {
   const { error } = await supabase.from('side_projects').delete().eq('id', id)
   if (error) return { error: error.message }
 
-  revalidatePath('/side-projects')
+  revalidatePath('/developper/side-projects')
   return { success: true }
 }

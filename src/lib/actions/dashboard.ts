@@ -14,7 +14,7 @@ export async function getDashboardStats() {
     supabase.from('clients').select('*', { count: 'exact', head: true }),
     supabase.from('projects').select('*', { count: 'exact', head: true }),
     supabase.from('tickets').select('*', { count: 'exact', head: true }),
-    supabase.from('finances').select('amount') // or filter by type/status if needed
+    supabase.from('finances').select('amount').eq('status', 'Payé')
   ])
 
   const totalRevenue = financesData?.reduce((sum, item) => sum + (Number(item.amount) || 0), 0) || 0

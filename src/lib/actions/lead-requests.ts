@@ -36,6 +36,7 @@ export async function createLeadRequestAction(formData: FormData) {
     notes: parsed.data.description,
   })
 
-  revalidatePath('/prospection')
+  revalidatePath('/developper/crm/prospection')
+  revalidatePath('/developper/prospection')
   return { success: true }
 }

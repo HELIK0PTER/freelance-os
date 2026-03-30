@@ -33,7 +33,7 @@ export async function createFinanceAction(formData: FormData) {
   const { error } = await supabase.from('finances').insert(parsed.data)
   if (error) return { error: { _form: [error.message] } }
 
-  revalidatePath('/finances')
+  revalidatePath('/developper/finances')
   return { success: true }
 }
 
@@ -46,7 +46,7 @@ export async function updateFinanceAction(id: string, formData: FormData) {
   const { error } = await supabase.from('finances').update(parsed.data).eq('id', id)
   if (error) return { error: { _form: [error.message] } }
 
-  revalidatePath('/finances')
+  revalidatePath('/developper/finances')
   return { success: true }
 }
 
@@ -55,6 +55,6 @@ export async function deleteFinanceAction(id: string) {
   const { error } = await supabase.from('finances').delete().eq('id', id)
   if (error) return { error: error.message }
 
-  revalidatePath('/finances')
+  revalidatePath('/developper/finances')
   return { success: true }
 }
