@@ -7,11 +7,9 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { LogOut, Settings, User } from "lucide-react"
+import { LogOut } from "lucide-react"
 import { toast } from "sonner"
 
 export function AuthButton() {
@@ -71,36 +69,14 @@ export function AuthButton() {
         </button>
       </DropdownMenuTrigger>
       
-      <DropdownMenuContent 
-        align="end" 
-        side="right"
-        sideOffset={12}
-        className="w-[200px] bg-[var(--surface-base)] border-[var(--glass-border)] text-[var(--text-primary)] shadow-lg"
+      <DropdownMenuContent
+        align="start"
+        side="top"
+        sideOffset={8}
+        className="w-[200px] glass-strong border border-[var(--glass-border)] text-[var(--text-primary)] shadow-lg"
       >
-        <DropdownMenuLabel className="font-medium text-xs text-[var(--text-secondary)] uppercase tracking-wider mb-1">
-          Mon Compte
-        </DropdownMenuLabel>
-        
-        <DropdownMenuItem 
-          className="cursor-pointer gap-2 py-2 focus:bg-[rgba(255,255,255,0.04)] focus:text-[var(--text-primary)] transition-colors rounded-sm" 
-          onClick={() => router.push("/profile")}
-        >
-          <User className="h-4 w-4 text-[var(--text-secondary)]" />
-          <span>Profil</span>
-        </DropdownMenuItem>
-        
-        <DropdownMenuItem 
-          className="cursor-pointer gap-2 py-2 focus:bg-[rgba(255,255,255,0.04)] focus:text-[var(--text-primary)] transition-colors rounded-sm" 
-          onClick={() => router.push("/settings")}
-        >
-          <Settings className="h-4 w-4 text-[var(--text-secondary)]" />
-          <span>Paramètres</span>
-        </DropdownMenuItem>
-        
-        <DropdownMenuSeparator className="bg-[var(--glass-border)] my-1" />
-        
-        <DropdownMenuItem 
-          className="cursor-pointer gap-2 py-2 text-red-500 focus:bg-red-500/10 focus:text-red-500 transition-colors rounded-sm" 
+        <DropdownMenuItem
+          className="cursor-pointer gap-2 py-2 text-red-500 focus:bg-red-500/10 focus:text-red-500 transition-colors rounded-sm"
           onClick={handleSignOut}
         >
           <LogOut className="h-4 w-4" />
