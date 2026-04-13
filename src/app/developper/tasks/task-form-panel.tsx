@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { createTaskAction } from '@/lib/actions/tasks'
 import { useRouter } from 'next/navigation'
 import { SidePanel } from '@/components/ui/side-panel'
@@ -34,7 +34,7 @@ export function TaskFormPanel() {
   return (
     <>
       <button onClick={() => setOpen(true)} className="btn-glass btn-primary">
-        <Plus size={16} /> Nouvelle tâche
+        <MaterialIcon name="add" size={16} /> Nouvelle tâche
       </button>
 
       <SidePanel
@@ -56,12 +56,12 @@ export function TaskFormPanel() {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="label-muted block mb-1.5">Priorité</label>
-              <Select name="priority" defaultValue="P2">
+              <Select name="priority" defaultValue="Moyenne">
                 <SelectTrigger className="glass-input h-10 w-full text-left">
                   <SelectValue placeholder="Priorité" />
                 </SelectTrigger>
                 <SelectContent className="glass-strong">
-                  {['P0', 'P1', 'P2', 'P3'].map(p => (
+                  {['Basse', 'Moyenne', 'Haute', 'Urgente'].map(p => (
                     <SelectItem key={p} value={p}>{p}</SelectItem>
                   ))}
                 </SelectContent>

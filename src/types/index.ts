@@ -5,7 +5,7 @@ export type ClientStatus = 'Client Actif' | 'Client Inactif' | 'Prospect'
 export type ProjectStatus = 'Pourparlers' | 'En cours' | 'Livré' | 'Annulé'
 export type TicketStatus = 'Nouveau' | 'En cours' | 'À tester' | 'Terminé' | 'Annulé'
 export type TaskStatus = 'Backlog' | 'En cours' | 'À tester' | 'Terminé'
-export type TaskPriority = 'P0' | 'P1' | 'P2' | 'P3'
+export type TaskPriority = 'Basse' | 'Moyenne' | 'Haute' | 'Urgente'
 export type FinanceStatus = 'En attente' | 'Payé' | 'En retard'
 export type ProspectStatus =
   | 'Nouveau lead'

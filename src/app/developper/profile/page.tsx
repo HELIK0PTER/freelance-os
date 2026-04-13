@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { getProfile, getProfileStats } from '@/lib/actions/profile'
 import { ProfileForm } from './profile-form'
-import { FolderKanban, Users, Ticket, Shield } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 function formatDate(date: string) {
   return new Intl.DateTimeFormat('fr-FR', {
@@ -63,7 +63,7 @@ export default async function ProfilePage() {
                   : 'rgba(255,255,255,0.08)',
               }}
             >
-              <Shield size={9} />
+              <MaterialIcon name="shield" size={9} />
               {profile?.role === 'admin' ? 'Administrateur' : 'Utilisateur'}
             </span>
             {profile?.created_at && (
@@ -78,13 +78,13 @@ export default async function ProfilePage() {
       {/* Stats */}
       <div className="grid grid-cols-3 gap-4">
         {[
-          { label: 'Projets gérés',   value: stats.projects,       icon: FolderKanban, color: 'rgba(99,179,237,0.15)' },
-          { label: 'Collaborations',  value: stats.collaborations,  icon: Users,        color: 'rgba(167,139,250,0.12)' },
-          { label: 'Tickets assignés',value: stats.tickets,         icon: Ticket,       color: 'rgba(52,211,153,0.12)' },
-        ].map(({ label, value, icon: Icon, color }) => (
+          { label: 'Projets gérés',   value: stats.projects,       icon: 'view_kanban', color: 'rgba(99,179,237,0.15)' },
+          { label: 'Collaborations',  value: stats.collaborations,  icon: 'group',        color: 'rgba(167,139,250,0.12)' },
+          { label: 'Tickets assignés',value: stats.tickets,         icon: 'confirmation_number',       color: 'rgba(52,211,153,0.12)' },
+        ].map(({ label, value, icon, color }) => (
           <div key={label} className="glass-card p-4 flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: color }}>
-              <Icon size={15} className="text-[var(--text-secondary)]" />
+              <MaterialIcon name={icon} size={15} className="text-[var(--text-secondary)]" />
             </div>
             <div>
               <span className="label-muted block">{label}</span>

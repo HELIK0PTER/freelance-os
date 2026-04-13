@@ -2,15 +2,15 @@ import { createClient } from '@/lib/supabase/server'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { NotificationsForm } from './notifications-form'
 import { PasswordForm } from './password-form'
-import { Bell, Shield, Info } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 function Section({
-  icon: Icon,
+  icon,
   title,
   description,
   children,
 }: {
-  icon: React.ElementType
+  icon: string
   title: string
   description: string
   children: React.ReactNode
@@ -19,7 +19,7 @@ function Section({
     <div className="glass-card p-6 space-y-5">
       <div className="flex items-start gap-3">
         <div className="w-9 h-9 rounded-xl glass flex items-center justify-center flex-shrink-0 mt-0.5">
-          <Icon size={15} className="text-[var(--text-secondary)]" />
+          <MaterialIcon name={icon} size={15} className="text-[var(--text-secondary)]" />
         </div>
         <div>
           <h2 className="heading-section text-[14px]">{title}</h2>
@@ -50,7 +50,7 @@ export default async function SettingsPage() {
 
       {/* Compte */}
       <Section
-        icon={Info}
+        icon="info"
         title="Informations du compte"
         description="Données associées à votre session"
       >
@@ -83,7 +83,7 @@ export default async function SettingsPage() {
 
       {/* Notifications */}
       <Section
-        icon={Bell}
+        icon="notifications"
         title="Notifications par email"
         description="Contrôlez quels événements déclenchent un email automatique"
       >
@@ -92,7 +92,7 @@ export default async function SettingsPage() {
 
       {/* Sécurité */}
       <Section
-        icon={Shield}
+        icon="shield"
         title="Sécurité"
         description="Modifier votre mot de passe de connexion"
       >

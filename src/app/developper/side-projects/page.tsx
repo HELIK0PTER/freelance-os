@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
-import { Plus } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import Link from 'next/link'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { StatusBadge } from '@/components/ui/StatusBadge'
@@ -36,7 +36,7 @@ export default async function SideProjectsPage() {
           subtitle="Vos projets personnels et idées en cours."
           action={
             <Link href="/developper/side-projects/new" className="btn-glass btn-primary inline-flex items-center gap-2">
-              <Plus size={16} />
+              <MaterialIcon name="add" size={16} />
               Nouveau projet
             </Link>
           }

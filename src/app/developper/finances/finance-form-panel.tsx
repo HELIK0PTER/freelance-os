@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { createFinanceAction } from '@/lib/actions/finances'
 import { useRouter } from 'next/navigation'
 import { SidePanel } from '@/components/ui/side-panel'
@@ -37,7 +37,7 @@ export function FinanceFormPanel() {
   return (
     <>
       <button onClick={() => setOpen(true)} className="btn-glass btn-primary">
-        <Plus size={16} /> Nouvelle entrée
+        <MaterialIcon name="add" size={16} /> Nouvelle entrée
       </button>
 
       <SidePanel

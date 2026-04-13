@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { updateProfileAction } from '@/lib/actions/profile'
-import { Save, Loader2 } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 interface ProfileFormProps {
   fullName: string | null
@@ -35,7 +35,7 @@ export function ProfileForm({ fullName, avatarUrl }: ProfileFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       {error && (
-        <div className="rounded-xl p-3 bg-[rgba(248,113,113,0.08)] border border-[rgba(248,113,113,0.2)] text-[13px] text-[rgba(248,113,113,0.9)]">
+        <div className="rounded-xl p-3 bg-[rgba(168,56,54,0.08)] border border-[rgba(168,56,54,0.15)] text-[13px] text-[#a83836]">
           {error}
         </div>
       )}
@@ -77,12 +77,12 @@ export function ProfileForm({ fullName, avatarUrl }: ProfileFormProps) {
           className="btn-glass btn-primary flex items-center gap-2 disabled:opacity-50"
         >
           {loading ? (
-            <Loader2 size={14} className="animate-spin" />
+            <MaterialIcon name="progress_activity" size={14} className="animate-spin" />
           ) : success ? (
             <span className="text-[rgba(52,211,153,0.9)]">✓ Sauvegardé</span>
           ) : (
             <>
-              <Save size={14} />
+              <MaterialIcon name="save" size={14} />
               Sauvegarder
             </>
           )}

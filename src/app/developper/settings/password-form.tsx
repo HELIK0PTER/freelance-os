@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { Eye, EyeOff, Loader2 } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 export function PasswordForm() {
   const [password, setPassword] = useState('')
@@ -44,7 +44,7 @@ export function PasswordForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
-        <div className="rounded-xl p-3 bg-[rgba(248,113,113,0.08)] border border-[rgba(248,113,113,0.2)] text-[13px] text-[rgba(248,113,113,0.9)]">
+        <div className="rounded-xl p-3 bg-[rgba(168,56,54,0.08)] border border-[rgba(168,56,54,0.15)] text-[13px] text-[#a83836]">
           {error}
         </div>
       )}
@@ -74,7 +74,7 @@ export function PasswordForm() {
             aria-label={showPwd ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] transition-colors"
           >
-            {showPwd ? <EyeOff size={14} /> : <Eye size={14} />}
+            {showPwd ? <MaterialIcon name="visibility_off" size={14} /> : <MaterialIcon name="visibility" size={14} />}
           </button>
         </div>
       </div>
@@ -100,7 +100,7 @@ export function PasswordForm() {
           disabled={loading || !password || !confirm}
           className="btn-glass btn-primary flex items-center gap-2 disabled:opacity-50"
         >
-          {loading && <Loader2 size={14} className="animate-spin" />}
+          {loading && <MaterialIcon name="progress_activity" size={14} className="animate-spin" />}
           Mettre à jour
         </button>
       </div>

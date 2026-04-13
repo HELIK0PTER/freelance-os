@@ -2,7 +2,7 @@
 
 import { useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
-import { ArrowLeft, ArrowRight, Sparkles, X } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { createSideProjectAction } from '@/lib/actions/side-projects'
 import { PageHeader } from '@/components/ui/PageHeader'
 
@@ -203,7 +203,7 @@ export default function NewSideProjectPage() {
                       }}
                       className="hover:text-[var(--text-primary)] transition-colors"
                     >
-                      <X size={12} />
+                      <MaterialIcon name="close" size={12} />
                     </button>
                   </span>
                 ))}
@@ -323,7 +323,7 @@ export default function NewSideProjectPage() {
                 disabled={currentStep === 0}
                 className="btn-glass inline-flex items-center gap-2 disabled:opacity-30 disabled:cursor-not-allowed"
               >
-                <ArrowLeft size={16} />
+                <MaterialIcon name="arrow_back" size={16} />
                 Pr&eacute;c&eacute;dent
               </button>
 
@@ -334,7 +334,7 @@ export default function NewSideProjectPage() {
                   disabled={!canProceed() || isSubmitting}
                   className="btn-glass btn-primary inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  <Sparkles size={16} />
+                  <MaterialIcon name="auto_awesome" size={16} />
                   {isSubmitting ? 'Création...' : 'Créer le projet'}
                 </button>
               ) : (
@@ -344,7 +344,7 @@ export default function NewSideProjectPage() {
                   className="btn-glass btn-primary inline-flex items-center gap-2"
                 >
                   Suivant
-                  <ArrowRight size={16} />
+                  <MaterialIcon name="arrow_forward" size={16} />
                 </button>
               )}
             </div>

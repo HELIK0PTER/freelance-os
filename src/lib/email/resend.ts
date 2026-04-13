@@ -22,7 +22,7 @@ function baseTemplate(title: string, body: string): string {
   <title>${title}</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-           background: #f5f5f7; margin: 0; padding: 0; color: rgba(0,0,0,0.88); }
+           background: #f9f9fb; margin: 0; padding: 0; color: rgba(0,0,0,0.88); }
     .container { max-width: 560px; margin: 32px auto; background: #fff;
                  border-radius: 16px; overflow: hidden;
                  box-shadow: 0 4px 24px rgba(0,0,0,0.08); }

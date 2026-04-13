@@ -10,7 +10,7 @@ const RevenueChart = dynamic(() => import('./revenue-chart').then(m => ({ defaul
   ssr: false,
   loading: () => <div className="h-[220px] rounded-xl bg-[rgba(0,0,0,0.03)] animate-pulse" />,
 })
-import { AlertTriangle, Clock } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 type Finance = {
   id: string
@@ -177,7 +177,7 @@ export default async function FinancesPage() {
         <div className="space-y-4">
           <div className="glass-card p-5">
             <div className="flex items-center gap-2 mb-4">
-              <Clock size={14} className="text-[var(--text-secondary)]" />
+              <MaterialIcon name="schedule" size={14} className="text-[var(--text-secondary)]" />
               <h2 className="heading-section text-[14px]">Paiements en attente</h2>
             </div>
 
@@ -194,7 +194,7 @@ export default async function FinancesPage() {
                         {c.name}
                       </span>
                       {enRetard > 0 && (
-                        <AlertTriangle size={11} className="text-[rgba(248,113,113,0.7)] flex-shrink-0" />
+                        <MaterialIcon name="warning" size={11} className="text-[rgba(248,113,113,0.7)] flex-shrink-0" />
                       )}
                     </div>
                     <span className="text-[13px] font-semibold tabular-nums" style={{ color: 'rgba(251,191,36,0.85)' }}>
