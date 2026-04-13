@@ -13,7 +13,9 @@
       "Bash(findstr LISTENING)",
       "Bash(taskkill //PID 10120 //F)",
       "Bash(npx next:*)",
-      "Bash(taskkill //PID 39888 //F)"
+      "Bash(taskkill //PID 39888 //F)",
+      "Bash(cat:*)",
+      "Bash(pnpm remove:*)"
     ]
   },
   "outputStyle": "Explanatory"
