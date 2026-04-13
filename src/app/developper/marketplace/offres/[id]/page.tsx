@@ -4,37 +4,26 @@ import { PageHeader } from '@/components/ui/PageHeader'
 import { ApplyPanel } from './apply-panel'
 import { ApplicationCard } from './application-card'
 import { notFound } from 'next/navigation'
-import {
-  Tag,
-  Clock,
-  Wifi,
-  WifiOff,
-  FolderKanban,
-  Handshake,
-  ArrowRightLeft,
-  User,
-  MessageSquare,
-  CalendarDays,
-} from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 const TYPE_CONFIG: Record<string, { label: string; color: string; bgColor: string; icon: React.ReactNode }> = {
   recherche_partenaire: {
     label: 'Recherche de partenaire',
     color: 'rgba(167,139,250,0.9)',
     bgColor: 'var(--accent-purple)',
-    icon: <Handshake size={14} />,
+    icon: <MaterialIcon name="handshake" size={14} />,
   },
   projet_collaboratif: {
     label: 'Projet collaboratif',
     color: 'rgba(48,209,88,0.9)',
     bgColor: 'var(--accent-teal)',
-    icon: <FolderKanban size={14} />,
+    icon: <MaterialIcon name="view_kanban" size={14} />,
   },
   cession: {
     label: 'Cession de devis',
     color: 'rgba(255,159,10,0.9)',
     bgColor: 'var(--accent-amber)',
-    icon: <ArrowRightLeft size={14} />,
+    icon: <MaterialIcon name="swap_horiz" size={14} />,
   },
 }
 
@@ -104,7 +93,7 @@ export default async function OfferDetailPage({
               {offer.status}
             </span>
             <span className="text-[11px] text-[var(--text-tertiary)] flex items-center gap-1">
-              <CalendarDays size={11} />
+              <MaterialIcon name="calendar_today" size={11} />
               {formatDate(offer.created_at)}
             </span>
           </div>
@@ -127,7 +116,7 @@ export default async function OfferDetailPage({
               <div className="glass rounded-xl p-4">
                 <span className="label-muted block mb-1">Durée</span>
                 <span className="text-sm font-medium text-[var(--text-primary)] flex items-center gap-1">
-                  <Clock size={12} />
+                  <MaterialIcon name="schedule" size={12} />
                   {offer.duration_estimate}
                 </span>
               </div>
@@ -136,16 +125,16 @@ export default async function OfferDetailPage({
               <span className="label-muted block mb-1">Remote</span>
               <span className="text-sm font-medium text-[var(--text-primary)] flex items-center gap-1">
                 {offer.remote_ok ? (
-                  <><Wifi size={12} className="text-emerald-500" /> Oui</>
+                  <><MaterialIcon name="wifi" size={12} className="text-emerald-500" /> Oui</>
                 ) : (
-                  <><WifiOff size={12} className="text-red-400" /> Non</>
+                  <><MaterialIcon name="wifi_off" size={12} className="text-red-400" /> Non</>
                 )}
               </span>
             </div>
             <div className="glass rounded-xl p-4">
               <span className="label-muted block mb-1">Candidatures</span>
               <span className="text-sm font-semibold text-[var(--text-primary)] flex items-center gap-1">
-                <MessageSquare size={12} />
+                <MaterialIcon name="chat" size={12} />
                 {applications.length}
               </span>
             </div>
@@ -167,7 +156,7 @@ export default async function OfferDetailPage({
                     key={skill}
                     className="badge-glass bg-[var(--accent-blue)] border border-[rgba(99,179,237,0.15)] text-[rgba(99,179,237,0.9)] text-xs flex items-center gap-1 px-3 py-1"
                   >
-                    <Tag size={10} />
+                    <MaterialIcon name="label" size={10} />
                     {skill}
                   </span>
                 ))}
@@ -180,7 +169,7 @@ export default async function OfferDetailPage({
               <h3 className="heading-section text-[14px]">Projet lié</h3>
               <div className="flex items-center gap-3">
                 <div className="glass rounded-xl p-3">
-                  <FolderKanban size={16} className="text-[var(--text-secondary)]" />
+                  <MaterialIcon name="view_kanban" size={16} className="text-[var(--text-secondary)]" />
                 </div>
                 <div>
                   <span className="text-sm font-medium text-[var(--text-primary)]">{project.name}</span>
@@ -259,14 +248,14 @@ export default async function OfferDetailPage({
           {!isOwner && applications.length > 0 && (
             <div className="glass rounded-xl p-4">
               <div className="flex items-center gap-2 text-[11px] text-[var(--text-secondary)]">
-                <User size={12} />
+                <MaterialIcon name="person" size={12} />
                 <span>{applications.length} candidature{applications.length > 1 ? 's' : ''} sur cette offre</span>
               </div>
             </div>
           )}
 
           {offer.status === 'Clôturée' && (
-            <div className="glass rounded-xl p-4 border border-[rgba(255,255,255,0.06)]">
+            <div className="glass rounded-xl p-4 border border-[rgba(0,0,0,0.04)]">
               <p className="text-xs text-[var(--text-tertiary)] text-center">
                 Cette offre est clôturée et n&apos;accepte plus de candidatures.
               </p>

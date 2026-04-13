@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Plus, X, Handshake, Tag } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { createCollaborationOfferAction } from '@/lib/actions/marketplace'
 import { useRouter } from 'next/navigation'
 import { SidePanel } from '@/components/ui/side-panel'
@@ -87,7 +87,7 @@ export function CollaborationOfferPanel({ projects }: CollaborationOfferPanelPro
   return (
     <>
       <button onClick={() => setOpen(true)} className="btn-glass btn-primary flex items-center gap-2">
-        <Plus size={15} />
+        <MaterialIcon name="add" size={15} />
         Publier une offre
       </button>
 
@@ -186,14 +186,14 @@ export function CollaborationOfferPanel({ projects }: CollaborationOfferPanelPro
                       key={skill}
                       className="badge-glass bg-[var(--accent-blue)] border border-[rgba(99,179,237,0.15)] text-[rgba(99,179,237,0.9)] text-[11px] flex items-center gap-1 pr-1"
                     >
-                      <Tag size={9} />
+                      <MaterialIcon name="label" size={9} />
                       {skill}
                       <button
                         type="button"
                         onClick={() => removeSkill(skill)}
                         className="ml-0.5 hover:text-[var(--text-primary)] transition-colors"
                       >
-                        <X size={10} />
+                        <MaterialIcon name="close" size={10} />
                       </button>
                     </span>
                   ))}
@@ -267,7 +267,7 @@ export function CollaborationOfferPanel({ projects }: CollaborationOfferPanelPro
 
           <div className="glass rounded-xl p-4 border border-[rgba(0,122,255,0.15)] bg-[var(--accent-blue)]">
             <div className="flex items-start gap-2">
-              <Handshake size={14} className="text-[rgba(99,179,237,0.8)] mt-0.5 flex-shrink-0" />
+              <MaterialIcon name="handshake" size={14} className="text-[rgba(99,179,237,0.8)] mt-0.5 flex-shrink-0" />
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                 {offerType === 'cession'
                   ? 'Le projet sera marqué comme collaboratif et visible dans le marketplace. Le dev qui accepte devra partager son portfolio.'

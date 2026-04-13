@@ -2,19 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
-import {
-  Handshake,
-  FolderKanban,
-  ArrowRightLeft,
-  Layers,
-  Tag,
-  Clock,
-  CheckCircle2,
-  XCircle,
-  Wifi,
-  MessageSquare,
-  Search,
-} from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { motion, AnimatePresence } from 'framer-motion'
 
 type Offer = {
@@ -34,10 +22,10 @@ type Offer = {
 }
 
 const TABS = [
-  { key: 'all', label: 'Tout', icon: Layers },
-  { key: 'recherche_partenaire', label: 'Partenaires', icon: Handshake },
-  { key: 'projet_collaboratif', label: 'Projets collaboratifs', icon: FolderKanban },
-  { key: 'cession', label: 'Cessions', icon: ArrowRightLeft },
+  { key: 'all', label: 'Tout', icon: 'layers' },
+  { key: 'recherche_partenaire', label: 'Partenaires', icon: 'handshake' },
+  { key: 'projet_collaboratif', label: 'Projets collaboratifs', icon: 'view_kanban' },
+  { key: 'cession', label: 'Cessions', icon: 'swap_horiz' },
 ] as const
 
 const TYPE_CONFIG: Record<string, { label: string; color: string; bgColor: string }> = {
@@ -47,9 +35,9 @@ const TYPE_CONFIG: Record<string, { label: string; color: string; bgColor: strin
 }
 
 const STATUS_CONFIG: Record<string, { icon: React.ReactNode }> = {
-  Disponible: { icon: <CheckCircle2 size={11} className="text-emerald-500" /> },
-  'En cours':  { icon: <Clock size={11} className="text-blue-400" /> },
-  Clôturée:   { icon: <XCircle size={11} className="text-gray-400" /> },
+  Disponible: { icon: <MaterialIcon name="check_circle" size={11} className="text-emerald-500" /> },
+  'En cours':  { icon: <MaterialIcon name="schedule" size={11} className="text-blue-400" /> },
+  Clôturée:   { icon: <MaterialIcon name="cancel" size={11} className="text-gray-400" /> },
 }
 
 function formatDate(d: string) {
@@ -92,7 +80,6 @@ export function OfferFilters({ offers }: { offers: Offer[] }) {
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
         <div className="flex items-center gap-1 glass rounded-xl p-1">
           {TABS.map((tab) => {
-            const Icon = tab.icon
             const isActive = activeTab === tab.key
             return (
               <button
@@ -104,7 +91,7 @@ export function OfferFilters({ offers }: { offers: Offer[] }) {
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-bg-hover)]'
                 }`}
               >
-                <Icon size={12} />
+                <MaterialIcon name={tab.icon} size={12} />
                 {tab.label}
               </button>
             )
@@ -112,7 +99,7 @@ export function OfferFilters({ offers }: { offers: Offer[] }) {
         </div>
 
         <div className="relative flex-1 max-w-[260px]">
-          <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)]" />
+          <MaterialIcon name="search" size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)]" />
           <input
             value={searchSkill}
             onChange={(e) => setSearchSkill(e.target.value)}
@@ -187,7 +174,7 @@ export function OfferFilters({ offers }: { offers: Offer[] }) {
                             key={skill}
                             className="badge-glass bg-[var(--accent-blue)] border border-[rgba(99,179,237,0.12)] text-[rgba(99,179,237,0.8)] text-[10px] flex items-center gap-0.5"
                           >
-                            <Tag size={8} />
+                            <MaterialIcon name="label" size={8} />
                             {skill}
                           </span>
                         ))}
@@ -199,25 +186,25 @@ export function OfferFilters({ offers }: { offers: Offer[] }) {
                       </div>
                     )}
 
-                    <div className="flex items-center gap-3 text-[11px] text-[var(--text-tertiary)] mt-auto pt-2 border-t border-[rgba(255,255,255,0.04)]">
+                    <div className="flex items-center gap-3 text-[11px] text-[var(--text-tertiary)] mt-auto pt-2 border-t border-[rgba(0,0,0,0.04)]">
                       {offer.budget_range && (
                         <span className="text-[rgba(48,209,88,0.8)]">{offer.budget_range}</span>
                       )}
                       {offer.duration_estimate && (
                         <span className="flex items-center gap-1">
-                          <Clock size={10} />
+                          <MaterialIcon name="schedule" size={10} />
                           {offer.duration_estimate}
                         </span>
                       )}
                       {offer.remote_ok && (
                         <span className="flex items-center gap-1">
-                          <Wifi size={10} />
+                          <MaterialIcon name="wifi" size={10} />
                           Remote
                         </span>
                       )}
                       {appCount > 0 && (
                         <span className="flex items-center gap-1 text-[rgba(167,139,250,0.8)]">
-                          <MessageSquare size={10} />
+                          <MaterialIcon name="chat" size={10} />
                           {appCount}
                         </span>
                       )}

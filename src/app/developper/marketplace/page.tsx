@@ -2,15 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { StatCard } from '@/components/ui/StatCard'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import Link from 'next/link'
-import {
-  ArrowRightLeft,
-  Users,
-  Layers,
-  ChevronRight,
-  Handshake,
-  FolderKanban,
-  MessageSquare,
-} from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 const TYPE_LABELS: Record<string, { label: string; color: string; bgColor: string }> = {
   recherche_partenaire: { label: 'Partenaire', color: 'rgba(167,139,250,0.9)', bgColor: 'var(--accent-purple)' },
@@ -68,17 +60,17 @@ export default async function MarketplaceDashboard() {
         <h2 className="heading-section mb-4">Accès rapides</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Link href="/developper/marketplace/offres" className="glass-wet glass-card p-5 group transition-all hover:-translate-y-1">
-            <Layers size={24} className="mb-3 text-[var(--text-secondary)] group-hover:text-[rgba(99,179,237,1)] transition-colors" />
+            <MaterialIcon name="layers" size={24} className="mb-3 text-[var(--text-secondary)] group-hover:text-[rgba(99,179,237,1)] transition-colors" />
             <h3 className="font-semibold text-sm mb-1">Offres & Cessions</h3>
             <p className="text-xs text-[var(--text-tertiary)]">Parcourir et publier des offres de collaboration</p>
           </Link>
           <Link href="/developper/marketplace/profils" className="glass-wet glass-card p-5 group transition-all hover:-translate-y-1">
-            <Users size={24} className="mb-3 text-[var(--text-secondary)] group-hover:text-[rgba(52,211,153,0.9)] transition-colors" />
+            <MaterialIcon name="group" size={24} className="mb-3 text-[var(--text-secondary)] group-hover:text-[rgba(52,211,153,0.9)] transition-colors" />
             <h3 className="font-semibold text-sm mb-1">Profils Développeurs</h3>
             <p className="text-xs text-[var(--text-tertiary)]">Annuaire du réseau et historique de collaborations</p>
           </Link>
           <Link href="/developper/marketplace/offres" className="glass-wet glass-card p-5 group transition-all hover:-translate-y-1">
-            <ArrowRightLeft size={24} className="mb-3 text-[var(--text-secondary)] group-hover:text-[rgba(167,139,250,0.9)] transition-colors" />
+            <MaterialIcon name="swap_horiz" size={24} className="mb-3 text-[var(--text-secondary)] group-hover:text-[rgba(167,139,250,0.9)] transition-colors" />
             <h3 className="font-semibold text-sm mb-1">Céder un devis</h3>
             <p className="text-xs text-[var(--text-tertiary)]">Proposer un projet à un autre développeur</p>
           </Link>
@@ -92,16 +84,16 @@ export default async function MarketplaceDashboard() {
             href="/developper/marketplace/offres"
             className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1 transition-colors"
           >
-            Tout voir <ChevronRight size={12} />
+            Tout voir <MaterialIcon name="chevron_right" size={12} />
           </Link>
         </div>
 
         {offers.length === 0 ? (
           <div className="glass rounded-xl p-8 text-center">
-            <Handshake size={32} className="mx-auto mb-3 text-[var(--text-tertiary)]" strokeWidth={1.2} />
+            <MaterialIcon name="handshake" size={32} className="mx-auto mb-3 text-[var(--text-tertiary)]" />
             <p className="text-sm text-[var(--text-secondary)] mb-3">Aucune offre publiée pour le moment.</p>
             <Link href="/developper/marketplace/offres" className="btn-glass btn-primary inline-flex items-center gap-2 text-sm">
-              <Layers size={14} />
+              <MaterialIcon name="layers" size={14} />
               Créer une offre
             </Link>
           </div>
@@ -120,7 +112,7 @@ export default async function MarketplaceDashboard() {
                   className="glass-card glass-wet p-4 flex items-center gap-4 group transition-all hover:-translate-y-0.5"
                 >
                   <div className="glass rounded-xl p-3 flex-shrink-0">
-                    <Layers size={15} className="text-[var(--text-secondary)]" />
+                    <MaterialIcon name="layers" size={15} className="text-[var(--text-secondary)]" />
                   </div>
 
                   <div className="flex-1 min-w-0">
@@ -138,7 +130,7 @@ export default async function MarketplaceDashboard() {
                     <div className="flex items-center gap-3 text-[11px] text-[var(--text-tertiary)]">
                       {project && (
                         <span className="flex items-center gap-1 text-[var(--text-secondary)]">
-                          <FolderKanban size={10} />
+                          <MaterialIcon name="view_kanban" size={10} />
                           {project.name}
                         </span>
                       )}
@@ -146,7 +138,7 @@ export default async function MarketplaceDashboard() {
                       <span>{formatDate(offer.created_at)}</span>
                       {appCount > 0 && (
                         <span className="flex items-center gap-1 text-[rgba(167,139,250,0.8)]">
-                          <MessageSquare size={10} />
+                          <MaterialIcon name="chat" size={10} />
                           {appCount}
                         </span>
                       )}
@@ -155,7 +147,7 @@ export default async function MarketplaceDashboard() {
 
                   <div className="flex items-center gap-3 flex-shrink-0">
                     <StatusBadge status={offer.status} />
-                    <ChevronRight size={14} className="text-[var(--text-tertiary)] group-hover:text-[var(--text-secondary)] transition-colors" />
+                    <MaterialIcon name="chevron_right" size={14} className="text-[var(--text-tertiary)] group-hover:text-[var(--text-secondary)] transition-colors" />
                   </div>
                 </Link>
               )

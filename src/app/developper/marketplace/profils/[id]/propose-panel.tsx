@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Handshake, X, Tag } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { createCollaborationOfferAction } from '@/lib/actions/marketplace'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
@@ -100,7 +100,7 @@ export function ProposePanel({ targetDevName }: { targetDevName: string }) {
         onClick={() => setOpen(true)}
         className="btn-glass btn-primary w-full flex items-center justify-center gap-2 text-sm"
       >
-        <Handshake size={15} />
+        <MaterialIcon name="handshake" size={15} />
         Proposer une collaboration
       </button>
 
@@ -201,10 +201,10 @@ export function ProposePanel({ targetDevName }: { targetDevName: string }) {
                       key={skill}
                       className="badge-glass bg-[var(--accent-blue)] border border-[rgba(99,179,237,0.15)] text-[rgba(99,179,237,0.9)] text-[11px] flex items-center gap-1 pr-1"
                     >
-                      <Tag size={9} />
+                      <MaterialIcon name="label" size={9} />
                       {skill}
                       <button type="button" onClick={() => removeSkill(skill)} className="ml-0.5 hover:text-[var(--text-primary)] transition-colors">
-                        <X size={10} />
+                        <MaterialIcon name="close" size={10} />
                       </button>
                     </span>
                   ))}

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Send } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { applyToOfferAction } from '@/lib/actions/marketplace'
 import { useRouter } from 'next/navigation'
 import { SidePanel } from '@/components/ui/side-panel'
@@ -56,7 +56,7 @@ export function ApplyPanel({ offerId, offerTitle, hasApplied }: ApplyPanelProps)
   return (
     <>
       <button onClick={() => setOpen(true)} className="btn-glass btn-primary flex items-center gap-2 w-full justify-center">
-        <Send size={14} />
+        <MaterialIcon name="send" size={14} />
         Candidater
       </button>
 

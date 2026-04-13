@@ -6,17 +6,7 @@ import { StatusBadge } from '@/components/ui/StatusBadge'
 import { ProposePanel } from './propose-panel'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import {
-  Mail,
-  Shield,
-  CalendarDays,
-  FolderKanban,
-  Layers,
-  BadgePercent,
-  MessageSquare,
-  ExternalLink,
-  User,
-} from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 const ROLE_CONFIG: Record<string, { label: string; color: string; bgColor: string }> = {
   admin: { label: 'Admin', color: 'rgba(167,139,250,0.9)', bgColor: 'var(--accent-purple)' },
@@ -87,7 +77,7 @@ export default async function ProfilDetailPage({
         action={
           isSelf ? (
             <Link href="/developper/profile" className="btn-glass text-sm flex items-center gap-2">
-              <User size={14} />
+              <MaterialIcon name="person" size={14} />
               Modifier mon profil
             </Link>
           ) : undefined
@@ -114,7 +104,7 @@ export default async function ProfilDetailPage({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex items-center gap-3">
                 <div className="glass rounded-lg p-2.5">
-                  <Mail size={14} className="text-[var(--text-secondary)]" />
+                  <MaterialIcon name="mail" size={14} className="text-[var(--text-secondary)]" />
                 </div>
                 <div>
                   <span className="label-muted block">Email</span>
@@ -123,7 +113,7 @@ export default async function ProfilDetailPage({
               </div>
               <div className="flex items-center gap-3">
                 <div className="glass rounded-lg p-2.5">
-                  <Shield size={14} className="text-[var(--text-secondary)]" />
+                  <MaterialIcon name="shield" size={14} className="text-[var(--text-secondary)]" />
                 </div>
                 <div>
                   <span className="label-muted block">Rôle</span>
@@ -137,7 +127,7 @@ export default async function ProfilDetailPage({
               </div>
               <div className="flex items-center gap-3">
                 <div className="glass rounded-lg p-2.5">
-                  <CalendarDays size={14} className="text-[var(--text-secondary)]" />
+                  <MaterialIcon name="calendar_today" size={14} className="text-[var(--text-secondary)]" />
                 </div>
                 <div>
                   <span className="label-muted block">Membre depuis</span>
@@ -156,7 +146,7 @@ export default async function ProfilDetailPage({
 
             {collabs.length === 0 ? (
               <div className="glass rounded-xl p-5 text-center border border-[rgba(255,159,10,0.15)] bg-[var(--accent-amber)]">
-                <BadgePercent size={20} className="mx-auto mb-2 text-[rgba(255,159,10,0.7)]" />
+                <MaterialIcon name="percent" size={20} className="mx-auto mb-2 text-[rgba(255,159,10,0.7)]" />
                 <p className="text-xs text-[rgba(255,159,10,0.8)]">
                   Aucune collaboration pour le moment. Portfolio à valider avant toute cession.
                 </p>
@@ -171,7 +161,7 @@ export default async function ProfilDetailPage({
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="glass rounded-lg p-2 flex-shrink-0">
-                        <FolderKanban size={13} className="text-[var(--text-secondary)]" />
+                        <MaterialIcon name="view_kanban" size={13} className="text-[var(--text-secondary)]" />
                       </div>
                       <div className="min-w-0">
                         <span className="text-sm font-medium text-[var(--text-primary)] truncate block group-hover:text-[rgba(99,179,237,0.9)] transition-colors">
@@ -221,7 +211,7 @@ export default async function ProfilDetailPage({
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="glass rounded-lg p-2 flex-shrink-0">
-                          <Layers size={13} className="text-[var(--text-secondary)]" />
+                          <MaterialIcon name="layers" size={13} className="text-[var(--text-secondary)]" />
                         </div>
                         <div className="min-w-0">
                           <span className="text-sm font-medium text-[var(--text-primary)] truncate block group-hover:text-[rgba(99,179,237,0.9)] transition-colors">
@@ -231,7 +221,7 @@ export default async function ProfilDetailPage({
                             <span>{formatShortDate(offer.created_at)}</span>
                             {appCount > 0 && (
                               <span className="flex items-center gap-0.5 text-[rgba(167,139,250,0.8)]">
-                                <MessageSquare size={9} /> {appCount}
+                                <MaterialIcon name="chat" size={9} /> {appCount}
                               </span>
                             )}
                           </div>
@@ -280,7 +270,7 @@ export default async function ProfilDetailPage({
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <div className="glass rounded-lg p-2 flex-shrink-0">
-                            <ExternalLink size={13} className="text-[var(--text-secondary)]" />
+                            <MaterialIcon name="open_in_new" size={13} className="text-[var(--text-secondary)]" />
                           </div>
                           <div className="min-w-0">
                             <span className="text-sm font-medium text-[var(--text-primary)] truncate block group-hover:text-[rgba(99,179,237,0.9)] transition-colors">
@@ -317,7 +307,7 @@ export default async function ProfilDetailPage({
                 className="badge-glass text-[11px] border px-3 py-1"
                 style={{ background: roleConf.bgColor, borderColor: `${roleConf.color}20`, color: roleConf.color }}
               >
-                <Shield size={10} className="inline mr-1" />
+                <MaterialIcon name="shield" size={10} className="inline mr-1" />
                 {roleConf.label}
               </span>
             </div>

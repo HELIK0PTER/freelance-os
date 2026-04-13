@@ -2,16 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
-import {
-  Search,
-  Shield,
-  FolderKanban,
-  Layers,
-  ArrowUpDown,
-  CalendarDays,
-  BadgePercent,
-  ChevronRight,
-} from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { motion, AnimatePresence } from 'framer-motion'
 
 interface DevProfile {
@@ -32,9 +23,9 @@ interface DevProfile {
 }
 
 const TABS = [
-  { key: 'all', label: 'Tous', icon: Layers },
-  { key: 'admin', label: 'Admin', icon: Shield },
-  { key: 'dev', label: 'Développeurs', icon: FolderKanban },
+  { key: 'all', label: 'Tous', icon: 'layers' },
+  { key: 'admin', label: 'Admin', icon: 'shield' },
+  { key: 'dev', label: 'Développeurs', icon: 'view_kanban' },
 ] as const
 
 type SortKey = 'name' | 'recent' | 'active'
@@ -107,7 +98,6 @@ export function ProfilFilters({ devs }: { devs: DevProfile[] }) {
         {/* Tabs */}
         <div className="flex items-center gap-1 glass rounded-xl p-1">
           {TABS.map((tab) => {
-            const Icon = tab.icon
             const isActive = activeTab === tab.key
             return (
               <button
@@ -119,7 +109,7 @@ export function ProfilFilters({ devs }: { devs: DevProfile[] }) {
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-bg-hover)]'
                 }`}
               >
-                <Icon size={12} />
+                <MaterialIcon name={tab.icon} size={12} />
                 {tab.label}
               </button>
             )
@@ -128,7 +118,7 @@ export function ProfilFilters({ devs }: { devs: DevProfile[] }) {
 
         {/* Sort */}
         <div className="flex items-center gap-1.5 glass rounded-xl px-3 py-1.5">
-          <ArrowUpDown size={11} className="text-[var(--text-tertiary)]" />
+          <MaterialIcon name="swap_vert" size={11} className="text-[var(--text-tertiary)]" />
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
@@ -142,7 +132,7 @@ export function ProfilFilters({ devs }: { devs: DevProfile[] }) {
 
         {/* Search */}
         <div className="relative flex-1 max-w-[260px]">
-          <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)]" />
+          <MaterialIcon name="search" size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)]" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -191,7 +181,7 @@ export function ProfilFilters({ devs }: { devs: DevProfile[] }) {
                           className="badge-glass text-[10px] flex-shrink-0 flex items-center gap-1 border"
                           style={{ background: dev.roleBgColor, borderColor: `${dev.roleColor}20`, color: dev.roleColor }}
                         >
-                          <Shield size={9} />
+                          <MaterialIcon name="shield" size={9} />
                           {dev.roleLabel}
                         </span>
                       </div>
@@ -199,22 +189,22 @@ export function ProfilFilters({ devs }: { devs: DevProfile[] }) {
                         <p className="text-[11px] text-[var(--text-tertiary)] truncate">{dev.email}</p>
                       )}
                     </div>
-                    <ChevronRight size={14} className="text-[var(--text-tertiary)] group-hover:text-[var(--text-secondary)] transition-colors flex-shrink-0" />
+                    <MaterialIcon name="chevron_right" size={14} className="text-[var(--text-tertiary)] group-hover:text-[var(--text-secondary)] transition-colors flex-shrink-0" />
                   </div>
 
                   {/* Stats */}
                   <div className="flex items-center gap-4 text-[11px] text-[var(--text-secondary)]">
                     <span className="flex items-center gap-1.5">
-                      <FolderKanban size={11} />
+                      <MaterialIcon name="view_kanban" size={11} />
                       {dev.collabCount} collab{dev.collabCount > 1 ? 's' : ''}
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <Layers size={11} />
+                      <MaterialIcon name="layers" size={11} />
                       {dev.offerCount} offre{dev.offerCount > 1 ? 's' : ''}
                     </span>
                     {dev.avgCommission !== null && dev.avgCommission > 0 && (
                       <span className="flex items-center gap-1.5 text-[rgba(255,159,10,0.8)]">
-                        <BadgePercent size={11} />
+                        <MaterialIcon name="percent" size={11} />
                         {dev.avgCommission.toFixed(0)}%
                       </span>
                     )}
@@ -240,9 +230,9 @@ export function ProfilFilters({ devs }: { devs: DevProfile[] }) {
                   )}
 
                   {/* Footer */}
-                  <div className="flex items-center justify-between mt-auto pt-2 border-t border-[rgba(255,255,255,0.04)] text-[10px] text-[var(--text-tertiary)]">
+                  <div className="flex items-center justify-between mt-auto pt-2 border-t border-[rgba(0,0,0,0.04)] text-[10px] text-[var(--text-tertiary)]">
                     <span className="flex items-center gap-1">
-                      <CalendarDays size={10} />
+                      <MaterialIcon name="calendar_today" size={10} />
                       Membre depuis {formatDate(dev.memberSince)}
                     </span>
                   </div>

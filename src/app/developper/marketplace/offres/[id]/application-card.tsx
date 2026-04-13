@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Check, X, Clock } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { updateApplicationStatusAction } from '@/lib/actions/marketplace'
 import { useRouter } from 'next/navigation'
 
@@ -83,7 +83,7 @@ export function ApplicationCard({ application, isOwner }: { application: Applica
 
       <div className="flex items-center justify-between">
         <span className="text-[10px] text-[var(--text-tertiary)] flex items-center gap-1">
-          <Clock size={10} />
+          <MaterialIcon name="schedule" size={10} />
           {formatDate(application.created_at)}
         </span>
 
@@ -94,7 +94,7 @@ export function ApplicationCard({ application, isOwner }: { application: Applica
               disabled={loading !== null}
               className="btn-glass text-xs flex items-center gap-1 px-3 py-1.5 text-[rgba(248,113,113,0.9)] disabled:opacity-50"
             >
-              <X size={12} />
+              <MaterialIcon name="close" size={12} />
               Refuser
             </button>
             <button
@@ -102,7 +102,7 @@ export function ApplicationCard({ application, isOwner }: { application: Applica
               disabled={loading !== null}
               className="btn-glass btn-primary text-xs flex items-center gap-1 px-3 py-1.5 disabled:opacity-50"
             >
-              <Check size={12} />
+              <MaterialIcon name="check" size={12} />
               {loading === 'Accept\u00e9e' ? 'Acceptation...' : 'Accepter'}
             </button>
           </div>
