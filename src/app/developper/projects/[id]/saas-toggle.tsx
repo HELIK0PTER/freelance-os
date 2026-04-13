@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { toggleSaasAction } from '@/lib/actions/projects'
-import { Loader2, Zap } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 interface SaasToggleProps {
   projectId: string
@@ -36,9 +36,9 @@ export function SaasToggle({ projectId, isSaas }: SaasToggleProps) {
       title={current ? 'Désactiver le mode SaaS (quota 5 tickets)' : 'Activer le mode SaaS (quota 5 tickets)'}
     >
       {loading ? (
-        <Loader2 size={12} className="animate-spin" />
+        <MaterialIcon name="progress_activity" size={12} className="animate-spin" />
       ) : (
-        <Zap size={12} />
+        <MaterialIcon name="bolt" size={12} />
       )}
       {current ? 'SaaS actif' : 'SaaS désactivé'}
     </button>

@@ -21,7 +21,7 @@ export default async function ProjectsAllPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
             <thead>
-              <tr className="border-b border-[rgba(255,255,255,0.05)]">
+              <tr className="border-b border-[rgba(0,0,0,0.04)]">
                 <th className="label-muted px-5 py-3">Nom</th>
                 <th className="label-muted px-5 py-3">Client</th>
                 <th className="label-muted px-5 py-3">Statut</th>
@@ -39,7 +39,7 @@ export default async function ProjectsAllPage() {
                 projects.map((project: { id: string; name: string; status: string | null; budget: number | null; clients?: { name: string } | null }) => (
                   <tr
                     key={project.id}
-                    className="border-b border-[rgba(255,255,255,0.03)] hover:bg-[var(--glass-bg-hover)] transition-colors cursor-pointer"
+                    className="border-b border-[rgba(0,0,0,0.04)] hover:bg-[var(--glass-bg-hover)] transition-colors cursor-pointer"
                   >
                     <td className="px-5 py-4 font-medium text-[var(--text-primary)]">
                       <Link href={`/developper/projects/${project.id}`} className="hover:text-[rgba(99,179,237,1)] transition-colors">

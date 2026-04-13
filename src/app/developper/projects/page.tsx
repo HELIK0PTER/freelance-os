@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
-import { FolderKanban, CheckSquare, ListTodo, Wallet } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import Link from 'next/link'
 import { ProjectFormPanel } from './_components/project-form-panel'
 
@@ -36,7 +36,7 @@ export default async function ProjectsDashboard() {
         <div className="glass-card p-6 flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <span className="label-muted">Projets Actifs</span>
-            <FolderKanban size={16} className="opacity-50" />
+            <MaterialIcon name="view_kanban" size={16} className="opacity-50" />
           </div>
           <span className="heading-display text-4xl">{total}</span>
         </div>
@@ -44,7 +44,7 @@ export default async function ProjectsDashboard() {
         <div className="glass-card p-6 flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <span className="label-muted">Projets Clients</span>
-            <Wallet size={16} className="opacity-50" />
+            <MaterialIcon name="account_balance_wallet" size={16} className="opacity-50" />
           </div>
           <span className="heading-display text-4xl">{totalClients}</span>
         </div>
@@ -52,7 +52,7 @@ export default async function ProjectsDashboard() {
         <div className="glass-card p-6 flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <span className="label-muted">Projets Perso</span>
-            <CheckSquare size={16} className="opacity-50" />
+            <MaterialIcon name="check_box" size={16} className="opacity-50" />
           </div>
           <span className="heading-display text-4xl">{totalPerso}</span>
         </div>
@@ -62,17 +62,17 @@ export default async function ProjectsDashboard() {
       <h2 className="heading-section mb-4">Accès Rapides</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Link href="/developper/projects/all" className="glass-wet glass-card p-5 group transition-all hover:-translate-y-1">
-          <ListTodo size={24} className="mb-3 text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors" />
+          <MaterialIcon name="list" size={24} className="mb-3 text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors" />
           <h3 className="font-semibold text-sm mb-1">Tous les projets</h3>
           <p className="text-xs text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]">Aperçu sans filtre</p>
         </Link>
         <Link href="/developper/projects/clients" className="glass-wet glass-card p-5 group transition-all hover:-translate-y-1">
-          <Wallet size={24} className="mb-3 text-[var(--text-secondary)] group-hover:text-[rgba(99,179,237,1)] transition-colors" />
+          <MaterialIcon name="account_balance_wallet" size={24} className="mb-3 text-[var(--text-secondary)] group-hover:text-[rgba(99,179,237,1)] transition-colors" />
           <h3 className="font-semibold text-sm mb-1">Projets Clients</h3>
           <p className="text-xs text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]">Prestations en cours ou terminées</p>
         </Link>
         <Link href="/developper/projects/perso" className="glass-wet glass-card p-5 group transition-all hover:-translate-y-1">
-          <CheckSquare size={24} className="mb-3 text-[var(--text-secondary)] group-hover:text-[rgba(175,82,222,0.9)] transition-colors" />
+          <MaterialIcon name="check_box" size={24} className="mb-3 text-[var(--text-secondary)] group-hover:text-[rgba(175,82,222,0.9)] transition-colors" />
           <h3 className="font-semibold text-sm mb-1">Projets Perso</h3>
           <p className="text-xs text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]">Développements internes & Side-projects</p>
         </Link>

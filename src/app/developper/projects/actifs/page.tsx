@@ -4,7 +4,7 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { ProjectFormPanel } from '../_components/project-form-panel'
 import Link from 'next/link'
-import { Building2, Ticket, CheckSquare, Euro } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 export default async function ActiveBucketPage() {
   const projects = await fetchProjectsByBucket('active')
@@ -51,7 +51,7 @@ export default async function ActiveBucketPage() {
               >
                 {/* Icon */}
                 <div className="glass rounded-xl p-3 flex-shrink-0">
-                  <Building2 size={16} className="text-[var(--text-secondary)]" />
+                  <MaterialIcon name="business" size={16} className="text-[var(--text-secondary)]" />
                 </div>
 
                 {/* Infos */}
@@ -71,14 +71,14 @@ export default async function ActiveBucketPage() {
                       <span>{project.clients.name}</span>
                     )}
                     <span className="flex items-center gap-1">
-                      <Ticket size={10} /> {ticketCount}
+                      <MaterialIcon name="confirmation_number" size={10} /> {ticketCount}
                     </span>
                     <span className="flex items-center gap-1">
-                      <CheckSquare size={10} /> {taskCount}
+                      <MaterialIcon name="check_box" size={10} /> {taskCount}
                     </span>
                     {project.budget && (
                       <span className="flex items-center gap-1">
-                        <Euro size={10} /> {project.budget.toLocaleString('fr-FR')}
+                        <MaterialIcon name="payments" size={10} /> {project.budget.toLocaleString('fr-FR')}
                       </span>
                     )}
                   </div>

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { createProjectAction, updateProjectAction } from '@/lib/actions/projects'
 import { useRouter } from 'next/navigation'
 import { SidePanel } from '@/components/ui/side-panel'
@@ -61,7 +61,7 @@ export function ProjectFormPanel({ defaultBucket, project, isOpen, onClose }: Pr
     <>
       {!isEditing && (
         <button onClick={() => setInternalOpen(true)} className="btn-glass px-4 py-2 flex items-center gap-2 group">
-          <Plus size={16} className="text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors" />
+          <MaterialIcon name="add" size={16} className="text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors" />
           <span>Nouveau Projet</span>
         </button>
       )}

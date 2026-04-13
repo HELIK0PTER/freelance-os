@@ -5,7 +5,7 @@ import { StatusBadge } from '@/components/ui/StatusBadge'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { SaasToggle } from './saas-toggle'
 import { ProjectEditButton } from './project-edit-button'
-import { CalendarDays, Clock, Euro } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 type Project = {
   id: string; name: string; status: string | null; type: string | null
@@ -84,17 +84,17 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
         <div className="glass-card p-5 flex flex-wrap gap-6">
           {project.mvp_date && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <CalendarDays size={15} /> MVP : <span className="text-[var(--text-primary)]">{project.mvp_date}</span>
+              <MaterialIcon name="calendar_today" size={15} /> MVP : <span className="text-[var(--text-primary)]">{project.mvp_date}</span>
             </div>
           )}
           {project.mep_date && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <CalendarDays size={15} /> MEP : <span className="text-[var(--text-primary)]">{project.mep_date}</span>
+              <MaterialIcon name="calendar_today" size={15} /> MEP : <span className="text-[var(--text-primary)]">{project.mep_date}</span>
             </div>
           )}
           {project.billing_type && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <Euro size={15} /> {project.billing_type}
+              <MaterialIcon name="payments" size={15} /> {project.billing_type}
             </div>
           )}
         </div>
@@ -148,7 +148,7 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
                     <td className="px-4 py-2"><StatusBadge status={task.status} /></td>
                     <td className="px-4 py-2 text-[var(--text-secondary)]">
                       {task.deadline ? (
-                        <span className="flex items-center gap-1"><Clock size={12} /> {task.deadline}</span>
+                        <span className="flex items-center gap-1"><MaterialIcon name="schedule" size={12} /> {task.deadline}</span>
                       ) : '—'}
                     </td>
                     <td className="px-4 py-2 text-right text-[var(--text-secondary)]">

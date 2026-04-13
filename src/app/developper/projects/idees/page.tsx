@@ -4,7 +4,7 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { ProjectFormPanel } from '../_components/project-form-panel'
 import Link from 'next/link'
-import { Lightbulb, Ticket, CheckSquare } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 export default async function IdeasBucketPage() {
   const projects = await fetchProjectsByBucket('ideas')
@@ -18,7 +18,7 @@ export default async function IdeasBucketPage() {
       />
 
       <div className="glass rounded-xl px-4 py-3 flex items-center gap-2 text-sm text-[var(--text-secondary)]">
-        <Lightbulb size={14} className="text-amber-400" />
+        <MaterialIcon name="lightbulb" size={14} className="text-amber-400" />
         Ce bucket regroupe vos projets personnels, vos idées SaaS et vos travaux de R&D non encore livrés à un client.
       </div>
 
@@ -50,10 +50,10 @@ export default async function IdeasBucketPage() {
 
                 <div className="flex items-center gap-4 text-[11px] text-[var(--text-tertiary)] mt-auto">
                   <span className="flex items-center gap-1">
-                    <Ticket size={10} /> {ticketCount} ticket{ticketCount > 1 ? 's' : ''}
+                    <MaterialIcon name="confirmation_number" size={10} /> {ticketCount} ticket{ticketCount > 1 ? 's' : ''}
                   </span>
                   <span className="flex items-center gap-1">
-                    <CheckSquare size={10} /> {taskCount} tâche{taskCount > 1 ? 's' : ''}
+                    <MaterialIcon name="check_box" size={10} /> {taskCount} tâche{taskCount > 1 ? 's' : ''}
                   </span>
                 </div>
               </Link>
