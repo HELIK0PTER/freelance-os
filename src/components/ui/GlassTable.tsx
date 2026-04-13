@@ -31,7 +31,7 @@ export function GlassTable<T>({
     <div className="glass-card overflow-hidden">
       <table className="w-full text-left">
         <thead>
-          <tr className="border-b border-[rgba(255,255,255,0.05)]">
+          <tr className="border-b border-[rgba(0,0,0,0.04)]">
             {columns.map((col) => (
               <th
                 key={col.key}
@@ -57,7 +57,7 @@ export function GlassTable<T>({
             // Row with link
             if (rowHref) {
               return (
-                <tr key={key} className="border-b border-[rgba(255,255,255,0.03)] hover:bg-[var(--glass-bg-hover)] transition-colors">
+                <tr key={key} className="border-b border-[rgba(0,0,0,0.04)] hover:bg-[var(--glass-bg-hover)] transition-colors">
                   {columns.map((col, i) => (
                     <td key={col.key} className={col.className ?? ''}>
                       <Link
@@ -78,7 +78,7 @@ export function GlassTable<T>({
                 <tr
                   key={key}
                   onClick={() => onRowClick(item)}
-                  className="border-b border-[rgba(255,255,255,0.03)] hover:bg-[var(--glass-bg-hover)] transition-colors cursor-pointer"
+                  className="border-b border-[rgba(0,0,0,0.04)] hover:bg-[var(--glass-bg-hover)] transition-colors cursor-pointer"
                 >
                   {cells}
                 </tr>
@@ -89,7 +89,7 @@ export function GlassTable<T>({
             return (
               <tr
                 key={key}
-                className="border-b border-[rgba(255,255,255,0.03)] hover:bg-[var(--glass-bg-hover)] transition-colors"
+                className="border-b border-[rgba(0,0,0,0.04)] hover:bg-[var(--glass-bg-hover)] transition-colors"
               >
                 {cells}
               </tr>

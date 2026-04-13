@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useCallback } from 'react'
-import { Copy, Check } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 interface CopyButtonProps {
   value: string
@@ -35,7 +35,7 @@ export function CopyButton({ value, className = '', size = 13 }: CopyButtonProps
           : 'text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:bg-[var(--glass-bg-hover)]'
       } ${className}`}
     >
-      {copied ? <Check size={size} /> : <Copy size={size} />}
+      {copied ? <MaterialIcon name="check" size={size} /> : <MaterialIcon name="content_copy" size={size} />}
     </button>
   )
 }

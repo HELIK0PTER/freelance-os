@@ -2,7 +2,7 @@
 
 import { useEffect, ReactNode } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 interface SidePanelProps {
   isOpen: boolean
@@ -104,14 +104,14 @@ export function SidePanel({
                 className="p-2 rounded-full hover:bg-[var(--glass-bg-hover)] transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 aria-label="Fermer"
               >
-                <X size={20} />
+                <MaterialIcon name="close" size={20} />
               </button>
             </div>
 
             {/* Content (Scrollable) */}
             <div className="flex-1 overflow-y-auto p-6">
               {error && (
-                <div className="mb-4 p-3 rounded-lg bg-[rgba(248,113,113,0.1)] border border-[rgba(248,113,113,0.2)] text-[rgba(248,113,113,0.9)] text-sm">
+                <div className="mb-4 p-3 rounded-lg bg-[rgba(168,56,54,0.08)] border border-[rgba(168,56,54,0.15)] text-[#a83836] text-sm">
                   {error}
                 </div>
               )}

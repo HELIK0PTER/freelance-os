@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 interface PageHeaderProps {
   title: string
@@ -17,7 +17,7 @@ export function PageHeader({ title, subtitle, backHref, action }: PageHeaderProp
             href={backHref}
             className="btn-glass p-2 rounded-lg"
           >
-            <ArrowLeft size={16} />
+            <MaterialIcon name="arrow_back" size={16} />
           </Link>
         )}
         <div>
