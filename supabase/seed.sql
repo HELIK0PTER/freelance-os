@@ -103,44 +103,55 @@ insert into tickets (id, contact_id, client_id, project_id, title, description, 
 
 -- ── Tasks ─────────────────────────────────────────────────────────────────────
 insert into tasks (project_id, ticket_id, name, status, priority, estimated_hours, deadline, created_at) values
-  ('a1000000-0000-0000-0000-000000000001', 'b1000000-0000-0000-0000-000000000001', 'Reproduire le bug Safari',         'En cours', 'P1', 1.5, current_date + 2, now() - interval '11 days'),
-  ('a1000000-0000-0000-0000-000000000001', 'b1000000-0000-0000-0000-000000000001', 'Patcher recharts SSR',             'Backlog',  'P1', 3.0, current_date + 4, now() - interval '11 days'),
-  ('a1000000-0000-0000-0000-000000000001', null,                                   'Mettre à jour les dépendances',    'Backlog',  'P3', 2.0, current_date + 14, now() - interval '5 days'),
-  ('a1000000-0000-0000-0000-000000000001', null,                                   'Rédiger doc API v2',               'Backlog',  'P2', 4.0, current_date + 21, now() - interval '3 days'),
-  ('a1000000-0000-0000-0000-000000000002', 'b1000000-0000-0000-0000-000000000006', 'Profiler animation CSS',           'En cours', 'P1', 2.0, current_date + 1, now() - interval '5 days'),
-  ('a1000000-0000-0000-0000-000000000002', null,                                   'Intégration maquette page Equipe', 'Backlog',  'P2', 6.0, current_date + 10, now() - interval '4 months'),
-  ('a1000000-0000-0000-0000-000000000002', null,                                   'Tests cross-browser',              'Backlog',  'P2', 3.0, current_date + 12, now() - interval '1 month'),
-  ('a1000000-0000-0000-0000-000000000005', null,                                   'Module email Resend',              'Terminé',  'P1', 4.0, current_date - 5,  now() - interval '2 weeks'),
-  ('a1000000-0000-0000-0000-000000000005', null,                                   'Skeletons loading.tsx',            'Terminé',  'P2', 3.0, current_date - 3,  now() - interval '1 week'),
-  ('a1000000-0000-0000-0000-000000000005', null,                                   'Authentification portail',         'Terminé',  'P0', 5.0, current_date - 10, now() - interval '3 weeks'),
-  ('a1000000-0000-0000-0000-000000000005', null,                                   'Migration user_id contacts',       'En cours', 'P0', 2.5, current_date + 1,  now() - interval '1 day'),
-  ('a1000000-0000-0000-0000-000000000005', 'b1000000-0000-0000-0000-000000000015', 'Wireframe cession de devis',       'Terminé',  'P1', 3.0, current_date - 2,  now() - interval '6 days'),
-  ('a1000000-0000-0000-0000-000000000005', 'b1000000-0000-0000-0000-000000000015', 'Route API POST /marketplace/offer','En cours', 'P1', 4.0, current_date + 3,  now() - interval '3 days'),
-  ('a1000000-0000-0000-0000-000000000005', 'b1000000-0000-0000-0000-000000000016', 'Design page profil public',        'Backlog',  'P2', 5.0, current_date + 14, now() - interval '1 day'),
+  ('a1000000-0000-0000-0000-000000000001', 'b1000000-0000-0000-0000-000000000001', 'Reproduire le bug Safari',         'En cours', 'Haute',   1.5, current_date + 2, now() - interval '11 days'),
+  ('a1000000-0000-0000-0000-000000000001', 'b1000000-0000-0000-0000-000000000001', 'Patcher recharts SSR',             'Backlog',  'Haute',   3.0, current_date + 4, now() - interval '11 days'),
+  ('a1000000-0000-0000-0000-000000000001', null,                                   'Mettre à jour les dépendances',    'Backlog',  'Basse',   2.0, current_date + 14, now() - interval '5 days'),
+  ('a1000000-0000-0000-0000-000000000001', null,                                   'Rédiger doc API v2',               'Backlog',  'Moyenne', 4.0, current_date + 21, now() - interval '3 days'),
+  ('a1000000-0000-0000-0000-000000000002', 'b1000000-0000-0000-0000-000000000006', 'Profiler animation CSS',           'En cours', 'Haute',   2.0, current_date + 1, now() - interval '5 days'),
+  ('a1000000-0000-0000-0000-000000000002', null,                                   'Intégration maquette page Equipe', 'Backlog',  'Moyenne', 6.0, current_date + 10, now() - interval '4 months'),
+  ('a1000000-0000-0000-0000-000000000002', null,                                   'Tests cross-browser',              'Backlog',  'Moyenne', 3.0, current_date + 12, now() - interval '1 month'),
+  ('a1000000-0000-0000-0000-000000000005', null,                                   'Module email Resend',              'Terminé',  'Haute',   4.0, current_date - 5,  now() - interval '2 weeks'),
+  ('a1000000-0000-0000-0000-000000000005', null,                                   'Skeletons loading.tsx',            'Terminé',  'Moyenne', 3.0, current_date - 3,  now() - interval '1 week'),
+  ('a1000000-0000-0000-0000-000000000005', null,                                   'Authentification portail',         'Terminé',  'Urgente', 5.0, current_date - 10, now() - interval '3 weeks'),
+  ('a1000000-0000-0000-0000-000000000005', null,                                   'Migration user_id contacts',       'En cours', 'Urgente', 2.5, current_date + 1,  now() - interval '1 day'),
+  ('a1000000-0000-0000-0000-000000000005', 'b1000000-0000-0000-0000-000000000015', 'Wireframe cession de devis',       'Terminé',  'Haute',   3.0, current_date - 2,  now() - interval '6 days'),
+  ('a1000000-0000-0000-0000-000000000005', 'b1000000-0000-0000-0000-000000000015', 'Route API POST /marketplace/offer','En cours', 'Haute',   4.0, current_date + 3,  now() - interval '3 days'),
+  ('a1000000-0000-0000-0000-000000000005', 'b1000000-0000-0000-0000-000000000016', 'Design page profil public',        'Backlog',  'Moyenne', 5.0, current_date + 14, now() - interval '1 day'),
   -- App Conseil Marie
-  ('a1000000-0000-0000-0000-000000000003', 'b1000000-0000-0000-0000-000000000010', 'Maquette écran facturation',       'Terminé',  'P1', 2.0, current_date - 5,  now() - interval '12 days'),
-  ('a1000000-0000-0000-0000-000000000003', 'b1000000-0000-0000-0000-000000000010', 'Intégration génération PDF',       'En cours', 'P1', 5.0, current_date + 5,  now() - interval '7 days'),
-  ('a1000000-0000-0000-0000-000000000003', 'b1000000-0000-0000-0000-000000000009', 'Fix marges template rapport',      'Backlog',  'P2', 1.5, current_date + 3,  now() - interval '2 days'),
-  ('a1000000-0000-0000-0000-000000000003', null,                                   'Tests utilisateur avec Marie',     'Backlog',  'P2', 2.0, current_date + 21, now() - interval '1 day'),
+  ('a1000000-0000-0000-0000-000000000003', 'b1000000-0000-0000-0000-000000000010', 'Maquette écran facturation',       'Terminé',  'Haute',   2.0, current_date - 5,  now() - interval '12 days'),
+  ('a1000000-0000-0000-0000-000000000003', 'b1000000-0000-0000-0000-000000000010', 'Intégration génération PDF',       'En cours', 'Haute',   5.0, current_date + 5,  now() - interval '7 days'),
+  ('a1000000-0000-0000-0000-000000000003', 'b1000000-0000-0000-0000-000000000009', 'Fix marges template rapport',      'Backlog',  'Moyenne', 1.5, current_date + 3,  now() - interval '2 days'),
+  ('a1000000-0000-0000-0000-000000000003', null,                                   'Tests utilisateur avec Marie',     'Backlog',  'Moyenne', 2.0, current_date + 21, now() - interval '1 day'),
   -- MVP StartupXYZ
-  ('a1000000-0000-0000-0000-000000000004', 'b1000000-0000-0000-0000-000000000012', 'Révision maquettes v2',            'Terminé',  'P1', 3.0, current_date - 2,  now() - interval '5 days'),
-  ('a1000000-0000-0000-0000-000000000004', 'b1000000-0000-0000-0000-000000000013', 'Schéma BDD v1',                    'En cours', 'P0', 4.0, current_date + 2,  now() - interval '3 days'),
-  ('a1000000-0000-0000-0000-000000000004', 'b1000000-0000-0000-0000-000000000014', 'Composant Stepper onboarding',     'Backlog',  'P1', 6.0, current_date + 10, now() - interval '2 days'),
-  ('a1000000-0000-0000-0000-000000000004', null,                                   'Setup Supabase Auth + RLS',        'Backlog',  'P0', 3.5, current_date + 7,  now() - interval '1 day'),
-  ('a1000000-0000-0000-0000-000000000004', null,                                   'CI/CD Vercel + preview envs',      'Backlog',  'P2', 2.0, current_date + 14, now() - interval '1 day'),
+  ('a1000000-0000-0000-0000-000000000004', 'b1000000-0000-0000-0000-000000000012', 'Révision maquettes v2',            'Terminé',  'Haute',   3.0, current_date - 2,  now() - interval '5 days'),
+  ('a1000000-0000-0000-0000-000000000004', 'b1000000-0000-0000-0000-000000000013', 'Schéma BDD v1',                    'En cours', 'Urgente', 4.0, current_date + 2,  now() - interval '3 days'),
+  ('a1000000-0000-0000-0000-000000000004', 'b1000000-0000-0000-0000-000000000014', 'Composant Stepper onboarding',     'Backlog',  'Haute',   6.0, current_date + 10, now() - interval '2 days'),
+  ('a1000000-0000-0000-0000-000000000004', null,                                   'Setup Supabase Auth + RLS',        'Backlog',  'Urgente', 3.5, current_date + 7,  now() - interval '1 day'),
+  ('a1000000-0000-0000-0000-000000000004', null,                                   'CI/CD Vercel + preview envs',      'Backlog',  'Moyenne', 2.0, current_date + 14, now() - interval '1 day'),
   -- InvoiceBot
-  ('a1000000-0000-0000-0000-000000000006', 'b1000000-0000-0000-0000-000000000018', 'Maquette template facture',        'Terminé',  'P1', 2.0, current_date - 3,  now() - interval '6 days'),
-  ('a1000000-0000-0000-0000-000000000006', 'b1000000-0000-0000-0000-000000000018', 'Intégration react-pdf',            'En cours', 'P1', 4.0, current_date + 4,  now() - interval '4 days'),
-  ('a1000000-0000-0000-0000-000000000006', 'b1000000-0000-0000-0000-000000000017', 'Créer plans Stripe (Basic/Pro)',   'Backlog',  'P0', 3.0, current_date + 8,  now() - interval '5 days'),
-  ('a1000000-0000-0000-0000-000000000006', 'b1000000-0000-0000-0000-000000000017', 'Webhook Stripe → Supabase',        'Backlog',  'P0', 5.0, current_date + 14, now() - interval '5 days'),
-  ('a1000000-0000-0000-0000-000000000006', null,                                   'Landing page marketing',           'Backlog',  'P3', 8.0, current_date + 30, now() - interval '1 week'),
+  ('a1000000-0000-0000-0000-000000000006', 'b1000000-0000-0000-0000-000000000018', 'Maquette template facture',        'Terminé',  'Haute',   2.0, current_date - 3,  now() - interval '6 days'),
+  ('a1000000-0000-0000-0000-000000000006', 'b1000000-0000-0000-0000-000000000018', 'Intégration react-pdf',            'En cours', 'Haute',   4.0, current_date + 4,  now() - interval '4 days'),
+  ('a1000000-0000-0000-0000-000000000006', 'b1000000-0000-0000-0000-000000000017', 'Créer plans Stripe (Basic/Pro)',   'Backlog',  'Urgente', 3.0, current_date + 8,  now() - interval '5 days'),
+  ('a1000000-0000-0000-0000-000000000006', 'b1000000-0000-0000-0000-000000000017', 'Webhook Stripe → Supabase',        'Backlog',  'Urgente', 5.0, current_date + 14, now() - interval '5 days'),
+  ('a1000000-0000-0000-0000-000000000006', null,                                   'Landing page marketing',           'Backlog',  'Basse',   8.0, current_date + 30, now() - interval '1 week'),
   -- DevPulse
-  ('a1000000-0000-0000-0000-000000000008', null,                                   'Étude faisabilité API GitHub',     'Terminé',  'P1', 1.5, current_date - 7,  now() - interval '2 weeks'),
-  ('a1000000-0000-0000-0000-000000000008', null,                                   'Maquette dashboard unifié',        'Backlog',  'P2', 4.0, current_date + 7,  now() - interval '2 days'),
-  ('a1000000-0000-0000-0000-000000000008', null,                                   'Intégration Vercel Analytics API', 'Backlog',  'P1', 6.0, current_date + 21, now() - interval '1 day'),
+  ('a1000000-0000-0000-0000-000000000008', null,                                   'Étude faisabilité API GitHub',     'Terminé',  'Haute',   1.5, current_date - 7,  now() - interval '2 weeks'),
+  ('a1000000-0000-0000-0000-000000000008', null,                                   'Maquette dashboard unifié',        'Backlog',  'Moyenne', 4.0, current_date + 7,  now() - interval '2 days'),
+  ('a1000000-0000-0000-0000-000000000008', null,                                   'Intégration Vercel Analytics API', 'Backlog',  'Haute',   6.0, current_date + 21, now() - interval '1 day'),
   -- WebAgence Nord
-  ('a1000000-0000-0000-0000-000000000009', 'b1000000-0000-0000-0000-000000000019', 'Export contenu WordPress',         'En cours', 'P1', 3.0, current_date + 3,  now() - interval '2 days'),
-  ('a1000000-0000-0000-0000-000000000009', 'b1000000-0000-0000-0000-000000000020', 'Design mobile-first',              'Backlog',  'P2', 4.0, current_date + 10, now() - interval '1 day');
+  ('a1000000-0000-0000-0000-000000000009', 'b1000000-0000-0000-0000-000000000019', 'Export contenu WordPress',         'En cours', 'Haute',   3.0, current_date + 3,  now() - interval '2 days'),
+  ('a1000000-0000-0000-0000-000000000009', 'b1000000-0000-0000-0000-000000000020', 'Design mobile-first',              'Backlog',  'Moyenne', 4.0, current_date + 10, now() - interval '1 day');
+
+-- Initialise positions dans l'ordre de création au sein de chaque colonne
+update tasks t set position = sub.rn from (
+  select id, (row_number() over (partition by project_id, status order by created_at asc) - 1)::integer as rn
+  from tasks
+) sub where t.id = sub.id;
+
+update tickets t set position = sub.rn from (
+  select id, (row_number() over (partition by status order by created_at asc) - 1)::integer as rn
+  from tickets
+) sub where t.id = sub.id;
 
 -- ── Finances ──────────────────────────────────────────────────────────────────
 insert into finances (project_id, client_id, type, amount, status, issued_at, paid_at, created_at) values

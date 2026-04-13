@@ -75,8 +75,8 @@ create table tasks (
   name            text not null,
   status          text not null default 'Backlog'
                     check (status in ('Backlog', 'En cours', 'À tester', 'Terminé', 'Annulé')),
-  priority        text not null default 'P2'
-                    check (priority in ('P0', 'P1', 'P2', 'P3')),
+  priority        text not null default 'Moyenne'
+                    check (priority in ('Basse', 'Moyenne', 'Haute', 'Urgente')),
   estimated_hours numeric(5,1),
   real_hours      numeric(5,1),
   deadline        date,
