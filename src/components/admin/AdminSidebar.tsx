@@ -3,27 +3,15 @@
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import {
-  LayoutDashboard,
-  Users,
-  FolderKanban,
-  Ticket,
-  CheckSquare,
-  Wallet,
-  Lightbulb,
-  ChevronDown,
-  ArrowRightLeft,
-  UserCircle,
-  Settings,
-} from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { motion, AnimatePresence } from 'framer-motion'
 import { AuthButton } from '@/components/admin/AuthButton'
 
 const navItems = [
-  { label: 'Dashboard', icon: LayoutDashboard, href: '/developper/dashboard' },
+  { label: 'Dashboard', icon: 'dashboard', href: '/developper/dashboard' },
   {
     label: 'CRM',
-    icon: Users,
+    icon: 'group',
     href: '/developper/crm',
     subItems: [
       { label: 'Vue d\'ensemble', href: '/developper/crm' },
@@ -36,7 +24,7 @@ const navItems = [
   },
   {
     label: 'Projets',
-    icon: FolderKanban,
+    icon: 'view_kanban',
     href: '/developper/projects',
     subItems: [
       { label: 'Vue d\'ensemble', href: '/developper/projects' },
@@ -45,12 +33,12 @@ const navItems = [
       { label: 'Archives', href: '/developper/projects/archives' },
     ]
   },
-  { label: 'Tickets', icon: Ticket, href: '/developper/tickets' },
-  { label: 'Tâches', icon: CheckSquare, href: '/developper/tasks' },
-  { label: 'Finances', icon: Wallet, href: '/developper/finances' },
+  { label: 'Tickets', icon: 'confirmation_number', href: '/developper/tickets' },
+  { label: 'Tâches', icon: 'check_box', href: '/developper/tasks' },
+  { label: 'Finances', icon: 'account_balance_wallet', href: '/developper/finances' },
   {
     label: 'Marketplace',
-    icon: ArrowRightLeft,
+    icon: 'swap_horiz',
     href: '/developper/marketplace',
     subItems: [
       { label: 'Vue d\'ensemble', href: '/developper/marketplace' },
@@ -58,7 +46,7 @@ const navItems = [
       { label: 'Profils Devs', href: '/developper/marketplace/profils' },
     ]
   },
-  { label: 'Side Projects', icon: Lightbulb, href: '/developper/side-projects' },
+  { label: 'Side Projects', icon: 'lightbulb', href: '/developper/side-projects' },
 ]
 
 export function AdminSidebar() {
@@ -71,22 +59,26 @@ export function AdminSidebar() {
   }, [pathname])
 
   return (
-    <aside className="glass-strong w-[220px] flex-shrink-0 flex flex-col p-4 border-r border-[var(--glass-border)]">
+    <aside className="bg-white/40 backdrop-blur-lg w-[240px] flex-shrink-0 flex flex-col p-4 border-r border-white/20 shadow-sidebar">
       {/* Logo */}
-      <div className="flex items-center gap-2.5 px-2 mb-6">
-        <div
-          className="w-2 h-2 rounded-full bg-teal-400 animate-glow-pulse"
-          style={{ boxShadow: '0 0 8px rgba(45, 212, 191, 0.5)' }}
-        />
-        <span className="font-display text-[16px] font-semibold tracking-tight text-[var(--text-primary)]">
-          Freelance OS
-        </span>
+      <div className="flex items-center gap-3 px-2 mb-8">
+        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-lg">
+          F
+        </div>
+        <div>
+          <span className="font-brand text-[15px] font-bold tracking-tight text-[var(--text-primary)] leading-tight block">
+            Freelance OS
+          </span>
+          <span className="text-[10px] uppercase tracking-widest text-[var(--text-secondary)] font-semibold">
+            Espace Admin
+          </span>
+        </div>
       </div>
 
       {/* Navigation */}
       <nav className="flex flex-col gap-1 flex-1">
         {navItems.map((item) => {
-          const { label, icon: Icon, href, subItems } = item
+          const { label, icon, href, subItems } = item
           const isSubItemActive = subItems?.some(sub => pathname === sub.href.split('?')[0])
           const isRouteActive = pathname === href || pathname.startsWith(href + '/') || isSubItemActive
           const isActive = optimisticActive ? optimisticActive === href : isRouteActive
@@ -99,7 +91,7 @@ export function AdminSidebar() {
                 className={`nav-item glass-wet flex justify-between items-center ${isActive ? 'active' : ''}`}
               >
                 <div className="flex items-center gap-2">
-                  <Icon size={18} strokeWidth={1.8} />
+                  <MaterialIcon name={icon} size={18} />
                   {label}
                 </div>
                 {subItems && (
@@ -108,7 +100,7 @@ export function AdminSidebar() {
                     transition={{ duration: 0.2 }}
                     className="ml-auto"
                   >
-                    <ChevronDown size={14} className="opacity-50" />
+                    <MaterialIcon name="expand_more" size={14} className="opacity-50" />
                   </motion.div>
                 )}
               </Link>
@@ -130,10 +122,10 @@ export function AdminSidebar() {
                         <Link
                           key={sub.label}
                           href={sub.href}
-                          className={`text-sm py-1.5 px-3 rounded-md transition-colors block ${
+                          className={`text-sm py-1.5 px-3 rounded-md transition-all duration-200 block ${
                             isSubActive
-                              ? 'text-[var(--text-primary)] bg-[rgba(255,255,255,0.06)] font-medium'
-                              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[rgba(255,255,255,0.03)]'
+                              ? 'text-[var(--md3-primary-container)] bg-[rgba(0,122,255,0.06)] font-medium'
+                              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/30'
                           }`}
                         >
                           {sub.label}
@@ -154,9 +146,9 @@ export function AdminSidebar() {
       {/* Profil & Paramètres */}
       <div className="flex flex-col gap-1 mb-2">
         {[
-          { label: 'Mon profil', icon: UserCircle, href: '/developper/profile' },
-          { label: 'Paramètres', icon: Settings, href: '/developper/settings' },
-        ].map(({ label, icon: Icon, href }) => {
+          { label: 'Mon profil', icon: 'account_circle', href: '/developper/profile' },
+          { label: 'Paramètres', icon: 'settings', href: '/developper/settings' },
+        ].map(({ label, icon, href }) => {
           const isActive = pathname === href
           return (
             <Link
@@ -165,7 +157,7 @@ export function AdminSidebar() {
               onClick={() => setOptimisticActive(href)}
               className={`nav-item glass-wet ${isActive ? 'active' : ''}`}
             >
-              <Icon size={18} strokeWidth={1.8} />
+              <MaterialIcon name={icon} size={18} />
               {label}
             </Link>
           )

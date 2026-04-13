@@ -3,13 +3,13 @@
 import { useEffect } from 'react'
 import Link from 'next/link'
 import { AmbientBackground } from '@/components/ui/AmbientBackground'
-import { Terminal, FolderKanban } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { motion } from 'framer-motion'
 
 const cards = [
   {
     href: '/developper/dashboard',
-    icon: Terminal,
+    icon: 'terminal',
     title: 'Espace Développeur',
     description: 'Gérez vos projets, clients, finances et prospection.',
     gradient: 'linear-gradient(135deg, rgba(0,122,255,0.12), rgba(175,82,222,0.10))',
@@ -18,7 +18,7 @@ const cards = [
   },
   {
     href: '/portal',
-    icon: FolderKanban,
+    icon: 'view_kanban',
     title: 'Portail Client',
     description: 'Suivez vos projets, soumettez des tickets et consultez vos demandes.',
     gradient: 'linear-gradient(135deg, rgba(52,211,153,0.12), rgba(48,209,88,0.10))',
@@ -79,7 +79,7 @@ export function ChooserCards() {
                       borderColor: card.borderColor,
                     }}
                   >
-                    <card.icon size={24} strokeWidth={1.5} style={{ color: card.iconColor }} />
+                    <MaterialIcon name={card.icon} size={24} style={{ color: card.iconColor }} />
                   </div>
                   <div>
                     <p className="text-[var(--text-primary)] font-semibold text-[15px]">

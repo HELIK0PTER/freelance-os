@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { AmbientBackground } from '@/components/ui/AmbientBackground'
-import { Lock, Mail, Send, KeyRound, CheckCircle2, ShieldAlert, Code2, User } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { toast } from 'sonner'
 import { motion } from 'framer-motion'
 
@@ -110,7 +110,7 @@ export default function LoginPage() {
         >
           <div className="glass-card p-10 text-center space-y-5">
             <div className="glass w-16 h-16 rounded-2xl flex items-center justify-center mx-auto">
-              <CheckCircle2 size={28} strokeWidth={1.5} style={{ color: 'rgba(52,211,153,0.9)' }} />
+              <MaterialIcon name="check_circle" size={28} style={{ color: 'rgba(52,211,153,0.9)' }} />
             </div>
             <div>
               <h1 className="heading-display text-[22px] mb-2">Lien envoyé !</h1>
@@ -159,9 +159,9 @@ export default function LoginPage() {
               }}
             >
               {mode === 'password' ? (
-                <Lock size={24} strokeWidth={1.5} style={{ color: 'rgba(0,122,255,0.85)' }} />
+                <MaterialIcon name="lock" size={24} style={{ color: 'rgba(0,122,255,0.85)' }} />
               ) : (
-                <Mail size={24} strokeWidth={1.5} style={{ color: 'rgba(0,122,255,0.85)' }} />
+                <MaterialIcon name="mail" size={24} style={{ color: 'rgba(0,122,255,0.85)' }} />
               )}
             </div>
             <div>
@@ -188,7 +188,7 @@ export default function LoginPage() {
                   : 'text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]'
               }`}
             >
-              <KeyRound size={14} />
+              <MaterialIcon name="key" size={14} />
               Mot de passe
             </button>
             <button
@@ -200,7 +200,7 @@ export default function LoginPage() {
                   : 'text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]'
               }`}
             >
-              <Mail size={14} />
+              <MaterialIcon name="mail" size={14} />
               Lien magique
             </button>
           </motion.div>
@@ -217,16 +217,16 @@ export default function LoginPage() {
               <motion.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
-                className="p-3 rounded-xl bg-[rgba(248,113,113,0.08)] border border-[rgba(248,113,113,0.2)]"
+                className="p-3 rounded-xl bg-[rgba(168,56,54,0.08)] border border-[rgba(168,56,54,0.15)]"
               >
-                <p className="text-[rgba(248,113,113,0.9)] text-[13px]">{error}</p>
+                <p className="text-[#a83836] text-[13px]">{error}</p>
               </motion.div>
             )}
 
             <div>
               <label htmlFor="email" className="label-muted block mb-1.5">Email</label>
               <div className="relative">
-                <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)] pointer-events-none" />
+                <MaterialIcon name="mail" size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)] pointer-events-none" />
                 <input
                   id="email"
                   type="email"
@@ -244,7 +244,7 @@ export default function LoginPage() {
               <div>
                 <label htmlFor="password" className="label-muted block mb-1.5">Mot de passe</label>
                 <div className="relative">
-                  <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)] pointer-events-none" />
+                  <MaterialIcon name="lock" size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)] pointer-events-none" />
                   <input
                     id="password"
                     type="password"
@@ -271,12 +271,12 @@ export default function LoginPage() {
                 </>
               ) : mode === 'otp' ? (
                 <>
-                  <Send size={14} />
+                  <MaterialIcon name="send" size={14} />
                   Recevoir le lien
                 </>
               ) : (
                 <>
-                  <Lock size={14} />
+                  <MaterialIcon name="lock" size={14} />
                   Se connecter
                 </>
               )}
@@ -312,9 +312,9 @@ export default function LoginPage() {
                     onClick={() => handleQuickLogin('admin@freelance-os.local', 'admin', 'Admin', '/developper/dashboard')}
                     disabled={loading}
                     className="btn-glass w-full flex items-center justify-center gap-2 text-[13px] disabled:opacity-50"
-                    style={{ borderColor: 'rgba(248,113,113,0.25)', color: 'rgba(220,80,80,0.9)' }}
+                    style={{ borderColor: 'rgba(168,56,54,0.25)', color: 'rgba(220,80,80,0.9)' }}
                   >
-                    <ShieldAlert size={14} />
+                    <MaterialIcon name="admin_panel_settings" size={14} />
                     Admin (admin@freelance-os.local)
                   </button>
                   <button
@@ -323,16 +323,16 @@ export default function LoginPage() {
                     className="btn-glass w-full flex items-center justify-center gap-2 text-[13px] disabled:opacity-50"
                     style={{ borderColor: 'rgba(99,179,237,0.25)', color: 'rgba(59,130,246,0.9)' }}
                   >
-                    <Code2 size={14} />
+                    <MaterialIcon name="code" size={14} />
                     Dev 1 — Lucas Moreau
                   </button>
                   <button
                     onClick={() => handleQuickLogin('dev2@freelance-os.local', 'dev123', 'Dev — Emma Roux', '/developper/dashboard')}
                     disabled={loading}
                     className="btn-glass w-full flex items-center justify-center gap-2 text-[13px] disabled:opacity-50"
-                    style={{ borderColor: 'rgba(167,139,250,0.25)', color: 'rgba(139,92,246,0.9)' }}
+                    style={{ borderColor: 'rgba(142,47,189,0.25)', color: 'rgba(139,92,246,0.9)' }}
                   >
-                    <Code2 size={14} />
+                    <MaterialIcon name="code" size={14} />
                     Dev 2 — Emma Roux
                   </button>
                   <button
@@ -341,7 +341,7 @@ export default function LoginPage() {
                     className="btn-glass w-full flex items-center justify-center gap-2 text-[13px] disabled:opacity-50"
                     style={{ borderColor: 'rgba(52,211,153,0.25)', color: 'rgba(16,185,129,0.9)' }}
                   >
-                    <User size={14} />
+                    <MaterialIcon name="person" size={14} />
                     Client — Sophie Martin
                   </button>
                 </div>
