@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { StatCard } from '@/components/ui/StatCard'
-import { Send, TicketCheck, FolderKanban } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 type Ticket = {
   id: string
@@ -34,7 +34,7 @@ export default async function PortalDashboardPage() {
         </div>
         <div className="glass-card p-10 flex flex-col items-center text-center gap-4">
           <div className="glass w-14 h-14 rounded-2xl flex items-center justify-center mx-auto">
-            <FolderKanban size={24} strokeWidth={1.5} className="text-[var(--text-tertiary)]" />
+            <MaterialIcon name="view_kanban" size={24} className="text-[var(--text-tertiary)]" />
           </div>
           <p className="text-[var(--text-primary)] font-medium">Aucun projet associé à votre compte</p>
           <p className="text-[var(--text-secondary)] text-sm max-w-sm">
@@ -67,19 +67,19 @@ export default async function PortalDashboardPage() {
       href: '/portal/submit',
       label: 'Soumettre un ticket',
       description: 'Signaler un bug ou demander une modification',
-      icon: Send,
+      icon: 'send',
     },
     {
       href: '/portal/tickets',
       label: 'Mes tickets',
       description: 'Suivre vos demandes en cours',
-      icon: TicketCheck,
+      icon: 'task_alt',
     },
     {
       href: '/portal/projects',
       label: 'Mes projets',
       description: 'Consulter vos projets actifs',
-      icon: FolderKanban,
+      icon: 'view_kanban',
     },
   ]
 
@@ -104,10 +104,10 @@ export default async function PortalDashboardPage() {
           {quickLinks.map((link) => (
             <Link key={link.href} href={link.href} className="block">
               <div className="glass-card glass-wet p-5 h-full transition-all duration-200 hover:-translate-y-0.5">
-                <link.icon
+                <MaterialIcon
+                  name={link.icon}
                   size={20}
                   className="text-[var(--text-tertiary)] mb-3"
-                  strokeWidth={1.5}
                 />
                 <p className="text-[var(--text-primary)] font-medium text-[14px]">
                   {link.label}

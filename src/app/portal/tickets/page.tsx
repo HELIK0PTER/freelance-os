@@ -4,7 +4,7 @@ import { PageHeader } from '@/components/ui/PageHeader'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { GlassTable } from '@/components/ui/GlassTable'
-import { Plus } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 type Ticket = {
   id: string
@@ -38,7 +38,7 @@ export default async function PortalTicketsPage() {
         subtitle={`${tickets.length} ticket${tickets.length !== 1 ? 's' : ''}`}
         action={
           <Link href="/portal/submit" className="btn-glass btn-primary flex items-center gap-2">
-            <Plus size={16} />
+            <MaterialIcon name="add" size={16} />
             Nouveau ticket
           </Link>
         }

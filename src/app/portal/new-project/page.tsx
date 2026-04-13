@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { createLeadRequestAction } from '@/lib/actions/lead-requests'
-import { CheckCircle2 } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 export default function PortalNewProjectPage() {
   const [submitted, setSubmitted] = useState(false)
@@ -35,10 +35,10 @@ export default function PortalNewProjectPage() {
       <div className="space-y-6 animate-fade-in">
         <PageHeader title="Demande envoyée" />
         <div className="glass-card p-8 text-center">
-          <CheckCircle2
+          <MaterialIcon
+            name="check_circle"
             size={48}
             className="mx-auto mb-4"
-            strokeWidth={1.2}
             style={{ color: 'rgba(52, 211, 153, 0.9)' }}
           />
           <h2 className="heading-section text-[18px] mb-2">
@@ -65,8 +65,8 @@ export default function PortalNewProjectPage() {
       <form onSubmit={handleSubmit}>
         <div className="glass-card p-6 space-y-5">
           {error && (
-            <div className="rounded-xl bg-[rgba(248,113,113,0.08)] border border-[rgba(248,113,113,0.2)] p-3">
-              <p className="text-[rgba(248,113,113,0.9)] text-[13px]">{error}</p>
+            <div className="rounded-xl bg-[rgba(168,56,54,0.08)] border border-[rgba(168,56,54,0.15)] p-3">
+              <p className="text-[#a83836] text-[13px]">{error}</p>
             </div>
           )}
 

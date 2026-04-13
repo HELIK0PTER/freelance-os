@@ -12,7 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { CheckCircle2, AlertTriangle } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 const PRIORITIES = ['Basse', 'Moyenne', 'Haute', 'Urgente']
 
@@ -20,7 +20,7 @@ const PRIORITY_COLORS: Record<string, string> = {
   Basse:   'rgba(255,255,255,0.30)',
   Moyenne: 'rgba(99,179,237,0.12)',
   Haute:   'rgba(251,191,36,0.15)',
-  Urgente: 'rgba(248,113,113,0.15)',
+  Urgente: 'rgba(168,56,54,0.12)',
 }
 
 type Project = {
@@ -75,10 +75,10 @@ export default function PortalSubmitPage() {
       <div className="space-y-6 animate-in fade-in duration-500">
         <PageHeader title="Ticket soumis" />
         <div className="glass-card p-8 text-center space-y-5">
-          <CheckCircle2
+          <MaterialIcon
+            name="check_circle"
             size={48}
             className="mx-auto"
-            strokeWidth={1.2}
             style={{ color: 'rgba(52, 211, 153, 0.9)' }}
           />
           <div>
@@ -107,17 +107,18 @@ export default function PortalSubmitPage() {
             <div className={`rounded-xl p-4 border flex items-start gap-3 ${
               quotaExceeded
                 ? 'bg-[rgba(251,191,36,0.08)] border-[rgba(251,191,36,0.25)]'
-                : 'bg-[rgba(248,113,113,0.08)] border-[rgba(248,113,113,0.2)]'
+                : 'bg-[rgba(168,56,54,0.08)] border-[rgba(168,56,54,0.15)]'
             }`}>
-              <AlertTriangle
+              <MaterialIcon
+                name="warning"
                 size={16}
                 className="flex-shrink-0 mt-0.5"
-                style={{ color: quotaExceeded ? 'rgba(251,191,36,0.9)' : 'rgba(248,113,113,0.9)' }}
+                style={{ color: quotaExceeded ? 'rgba(251,191,36,0.9)' : '#a83836' }}
               />
               <div>
                 <p
                   className="text-[13px] leading-relaxed"
-                  style={{ color: quotaExceeded ? 'rgba(251,191,36,0.9)' : 'rgba(248,113,113,0.9)' }}
+                  style={{ color: quotaExceeded ? 'rgba(251,191,36,0.9)' : '#a83836' }}
                 >
                   {error}
                 </p>

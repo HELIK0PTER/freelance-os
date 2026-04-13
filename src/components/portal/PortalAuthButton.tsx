@@ -11,7 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { LogOut, User } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { toast } from 'sonner'
 
 export function PortalAuthButton() {
@@ -74,7 +74,7 @@ export function PortalAuthButton() {
           className="cursor-pointer gap-2 py-2 focus:bg-[rgba(0,0,0,0.04)] focus:text-[var(--text-primary)] transition-colors rounded-sm"
           onClick={() => router.push('/portal/profile')}
         >
-          <User className="h-4 w-4 text-[var(--text-secondary)]" />
+          <MaterialIcon name="person" size={16} className="text-[var(--text-secondary)]" />
           <span>Mon profil</span>
         </DropdownMenuItem>
 
@@ -84,7 +84,7 @@ export function PortalAuthButton() {
           className="cursor-pointer gap-2 py-2 text-red-500 focus:bg-red-500/10 focus:text-red-500 transition-colors rounded-sm"
           onClick={handleSignOut}
         >
-          <LogOut className="h-4 w-4" />
+          <MaterialIcon name="logout" size={16} />
           <span>Déconnexion</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
