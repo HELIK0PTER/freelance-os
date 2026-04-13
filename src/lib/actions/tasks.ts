@@ -60,6 +60,16 @@ export async function updateTaskStatusAction(id: string, status: string) {
   return { success: true }
 }
 
+export async function updateTasksOrderAction(orderedIds: string[]) {
+  const supabase = createClient()
+  await Promise.all(
+    orderedIds.map((id, index) =>
+      supabase.from('tasks').update({ position: index }).eq('id', id)
+    )
+  )
+  revalidatePath('/developper/tasks')
+}
+
 export async function deleteTaskAction(id: string) {
   const supabase = createClient()
   const { error } = await supabase.from('tasks').delete().eq('id', id)

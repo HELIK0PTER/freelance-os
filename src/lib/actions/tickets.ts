@@ -63,6 +63,16 @@ export async function updateTicketAction(id: string, formData: FormData) {
   return { success: true }
 }
 
+export async function updateTicketsOrderAction(orderedIds: string[]) {
+  const supabase = createClient()
+  await Promise.all(
+    orderedIds.map((id, index) =>
+      supabase.from('tickets').update({ position: index }).eq('id', id)
+    )
+  )
+  revalidatePath('/developper/tickets')
+}
+
 export async function updateTicketStatusAction(id: string, status: string) {
   const supabase = createClient()
   const { error } = await supabase.from('tickets').update({ status }).eq('id', id)
