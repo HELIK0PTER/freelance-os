@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Save, Trophy } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { updateCampaignAction } from '@/lib/actions/campaigns'
 
 interface CampaignNotesProps {
@@ -57,7 +57,7 @@ export function CampaignNotes({
             disabled={saving}
             className="btn-glass text-xs py-1.5 px-3 flex items-center gap-1.5"
           >
-            <Save size={12} />
+            <MaterialIcon name="save" size={12} />
             {saved ? 'Sauvegardé' : saving ? 'Enregistrement...' : 'Sauvegarder'}
           </button>
         </div>
@@ -77,7 +77,7 @@ export function CampaignNotes({
         >
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <Trophy size={14} className="text-amber-400" />
+              <MaterialIcon name="emoji_events" size={14} className="text-amber-400" />
               <h2 className="heading-section">Méthode gagnante</h2>
             </div>
             <button
@@ -85,7 +85,7 @@ export function CampaignNotes({
               disabled={saving}
               className="btn-glass text-xs py-1.5 px-3 flex items-center gap-1.5"
             >
-              <Save size={12} />
+              <MaterialIcon name="save" size={12} />
               {saved ? 'Sauvegardé' : 'Sauvegarder'}
             </button>
           </div>

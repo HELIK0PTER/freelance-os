@@ -4,12 +4,12 @@ import { getCampaign } from '@/lib/actions/campaigns'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { StatCard } from '@/components/ui/StatCard'
-import { MailOpen, Phone, Zap, Users, Target, Calendar } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 function TypeIcon({ type }: { type: string | null }) {
-  if (type === 'cold-email') return <MailOpen size={16} className="text-blue-400" />
-  if (type === 'cold-call') return <Phone size={16} className="text-purple-400" />
-  return <Zap size={16} className="text-amber-400" />
+  if (type === 'cold-email') return <MaterialIcon name="mail" size={16} className="text-blue-400" />
+  if (type === 'cold-call') return <MaterialIcon name="phone" size={16} className="text-purple-400" />
+  return <MaterialIcon name="bolt" size={16} className="text-amber-400" />
 }
 
 function typeLabel(type: string | null) {
@@ -81,12 +81,12 @@ export default async function CampaignDetailPage({
           )}
           {campaign.target_count && (
             <div className="flex items-center gap-2">
-              <Target size={14} />
+              <MaterialIcon name="target" size={14} />
               {campaign.target_count} cibles
             </div>
           )}
           <div className="flex items-center gap-2">
-            <Calendar size={14} />
+            <MaterialIcon name="calendar_today" size={14} />
             {new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' }).format(
               new Date(campaign.created_at)
             )}
@@ -113,7 +113,7 @@ export default async function CampaignDetailPage({
       {/* Prospects list */}
       <div className="glass-card p-5">
         <h2 className="heading-section mb-4">
-          <Users size={14} className="inline mr-2 opacity-60" />
+          <MaterialIcon name="group" size={14} className="inline mr-2 opacity-60" />
           Prospects ({prospects.length})
         </h2>
         {prospects.length === 0 ? (

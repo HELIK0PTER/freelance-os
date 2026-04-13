@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { createClientAction } from '@/lib/actions/clients'
 import { useRouter } from 'next/navigation'
 import { SidePanel } from '@/components/ui/side-panel'
@@ -34,7 +34,7 @@ export function ClientFormPanel() {
   return (
     <>
       <button onClick={() => setOpen(true)} className="btn-glass btn-primary">
-        <Plus size={16} /> Nouveau client
+        <MaterialIcon name="add" size={16} /> Nouveau client
       </button>
 
       <SidePanel

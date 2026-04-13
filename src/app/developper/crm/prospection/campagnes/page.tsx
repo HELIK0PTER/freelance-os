@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { CampaignFormPanel } from './campaign-form-panel'
-import { MailOpen, Phone, Zap, Users, Target, ArrowLeft } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import Link from 'next/link'
 
 const STATUS_COLORS: Record<string, string> = {
@@ -20,9 +20,9 @@ const STATUS_DOT: Record<string, string> = {
 }
 
 function TypeIcon({ type }: { type: string | null }) {
-  if (type === 'cold-email') return <MailOpen size={16} className="text-blue-400" />
-  if (type === 'cold-call') return <Phone size={16} className="text-purple-400" />
-  return <Zap size={16} className="text-amber-400" />
+  if (type === 'cold-email') return <MaterialIcon name="mail" size={16} className="text-blue-400" />
+  if (type === 'cold-call') return <MaterialIcon name="phone" size={16} className="text-purple-400" />
+  return <MaterialIcon name="bolt" size={16} className="text-amber-400" />
 }
 
 function typeLabel(type: string | null) {
@@ -51,7 +51,7 @@ export default async function CampagnesPage() {
         href="/developper/crm/prospection"
         className="inline-flex items-center gap-1.5 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
       >
-        <ArrowLeft size={14} />
+        <MaterialIcon name="arrow_back" size={14} />
         Retour à la Prospection
       </Link>
 
@@ -114,12 +114,12 @@ export default async function CampagnesPage() {
                     <span>{typeLabel(campaign.type)}</span>
                     {campaign.target_count && (
                       <span className="flex items-center gap-1">
-                        <Target size={10} />
+                        <MaterialIcon name="target" size={10} />
                         {campaign.target_count} cibles
                       </span>
                     )}
                     <span className="flex items-center gap-1">
-                      <Users size={10} />
+                      <MaterialIcon name="group" size={10} />
                       {prospectsCount} prospect{prospectsCount > 1 ? 's' : ''}
                     </span>
                   </div>

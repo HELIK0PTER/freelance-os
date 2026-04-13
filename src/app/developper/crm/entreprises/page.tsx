@@ -2,7 +2,8 @@ import { getEntreprises } from '@/lib/actions/entreprises'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { EntrepriseFormPanel } from './entreprise-form-panel'
-import { Building2, ExternalLink, Users } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
+import { ExternalWebsiteLink } from './external-website-link'
 import Link from 'next/link'
 
 export default async function EntreprisesPage() {
@@ -49,28 +50,22 @@ export default async function EntreprisesPage() {
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2.5">
                         <div className="glass rounded-lg p-2 flex-shrink-0">
-                          <Building2 size={14} className="text-[var(--text-secondary)]" />
+                          <MaterialIcon name="business" size={14} className="text-[var(--text-secondary)]" />
                         </div>
                         <span className="font-semibold text-sm text-[var(--text-primary)] leading-snug">
                           {e.name}
                         </span>
                       </div>
                       {e.website && (
-                        <a
+                        <ExternalWebsiteLink
                           href={e.website.startsWith('http') ? e.website : `https://${e.website}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(ev) => ev.stopPropagation()}
-                          className="text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors flex-shrink-0"
-                        >
-                          <ExternalLink size={13} />
-                        </a>
+                        />
                       )}
                     </div>
 
                     <div className="flex items-center gap-4 text-[11px] text-[var(--text-secondary)]">
                       <span className="flex items-center gap-1">
-                        <Users size={10} />
+                        <MaterialIcon name="group" size={10} />
                         {e._clientsCount} client{e._clientsCount > 1 ? 's' : ''}
                       </span>
                       {e.email && (

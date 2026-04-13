@@ -4,7 +4,7 @@ import { useState, useTransition, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import { SidePanel } from '@/components/ui/side-panel'
 import { mergeClientsAction } from '@/lib/actions/clients'
-import { Merge, Search, ArrowRight, Loader2, Building2, Users, FolderKanban, Receipt, AlertTriangle } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { motion, AnimatePresence } from 'framer-motion'
 
 type MergeableClient = {
@@ -91,7 +91,7 @@ export function MergeClientPanel({ currentClient, allClients }: MergeClientPanel
         onClick={handleOpen}
         className="btn-glass text-sm px-4 py-2 flex items-center gap-2 hover:bg-[rgba(99,179,237,0.1)] hover:border-[rgba(99,179,237,0.3)] transition-all"
       >
-        <Merge size={14} />
+        <MaterialIcon name="merge" size={14} />
         Fusionner avec...
       </button>
 
@@ -108,9 +108,9 @@ export function MergeClientPanel({ currentClient, allClients }: MergeClientPanel
                 className="btn-primary flex-1 flex items-center justify-center gap-2 py-2.5 text-sm"
               >
                 {isPending ? (
-                  <Loader2 size={14} className="animate-spin" />
+                  <MaterialIcon name="progress_activity" size={14} className="animate-spin" />
                 ) : (
-                  <Merge size={14} />
+                  <MaterialIcon name="merge" size={14} />
                 )}
                 Confirmer la fusion
               </button>
@@ -142,7 +142,7 @@ export function MergeClientPanel({ currentClient, allClients }: MergeClientPanel
 
               {/* Search */}
               <div className="relative">
-                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)]" />
+                <MaterialIcon name="search" size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)]" />
                 <input
                   type="text"
                   value={search}
@@ -168,7 +168,7 @@ export function MergeClientPanel({ currentClient, allClients }: MergeClientPanel
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="glass rounded-lg p-2 shrink-0">
-                          <Building2 size={14} className="text-[var(--text-secondary)]" />
+                          <MaterialIcon name="business" size={14} className="text-[var(--text-secondary)]" />
                         </div>
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-[var(--text-primary)] truncate">
@@ -181,7 +181,8 @@ export function MergeClientPanel({ currentClient, allClients }: MergeClientPanel
                           </div>
                         </div>
                       </div>
-                      <ArrowRight
+                      <MaterialIcon
+                        name="arrow_forward"
                         size={14}
                         className="text-[var(--text-tertiary)] opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
                       />
@@ -202,7 +203,7 @@ export function MergeClientPanel({ currentClient, allClients }: MergeClientPanel
             >
               {/* Warning */}
               <div className="flex items-start gap-3 p-3 rounded-lg bg-[rgba(255,159,10,0.06)] border border-[rgba(255,159,10,0.15)]">
-                <AlertTriangle size={16} className="text-[rgba(255,159,10,0.85)] shrink-0 mt-0.5" />
+                <MaterialIcon name="warning" size={16} className="text-[rgba(255,159,10,0.85)] shrink-0 mt-0.5" />
                 <p className="text-[12px] text-[var(--text-secondary)] leading-relaxed">
                   La fusion est irréversible. Le client supprimé disparaîtra et toutes ses données
                   seront transférées au client conservé.
@@ -225,13 +226,13 @@ export function MergeClientPanel({ currentClient, allClients }: MergeClientPanel
                     <p className="text-xs font-semibold text-[var(--text-primary)] mb-2 truncate">{currentClient.name}</p>
                     <div className="space-y-1 text-[11px] text-[var(--text-secondary)]">
                       <div className="flex items-center gap-1.5">
-                        <Users size={10} /> {currentInList?.contacts.length ?? 0} contacts
+                        <MaterialIcon name="group" size={10} /> {currentInList?.contacts.length ?? 0} contacts
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <FolderKanban size={10} /> {currentInList?.projects.length ?? 0} projets
+                        <MaterialIcon name="view_kanban" size={10} /> {currentInList?.projects.length ?? 0} projets
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <Receipt size={10} /> {currentInList?.finances.length ?? 0} finances
+                        <MaterialIcon name="receipt" size={10} /> {currentInList?.finances.length ?? 0} finances
                       </div>
                     </div>
                     {keepId === currentClient.id && (
@@ -253,13 +254,13 @@ export function MergeClientPanel({ currentClient, allClients }: MergeClientPanel
                     <p className="text-xs font-semibold text-[var(--text-primary)] mb-2 truncate">{selected.name}</p>
                     <div className="space-y-1 text-[11px] text-[var(--text-secondary)]">
                       <div className="flex items-center gap-1.5">
-                        <Users size={10} /> {selected.contacts.length} contacts
+                        <MaterialIcon name="group" size={10} /> {selected.contacts.length} contacts
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <FolderKanban size={10} /> {selected.projects.length} projets
+                        <MaterialIcon name="view_kanban" size={10} /> {selected.projects.length} projets
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <Receipt size={10} /> {selected.finances.length} finances
+                        <MaterialIcon name="receipt" size={10} /> {selected.finances.length} finances
                       </div>
                     </div>
                     {keepId === selected.id && (
@@ -300,7 +301,7 @@ export function MergeClientPanel({ currentClient, allClients }: MergeClientPanel
 
               {/* Error */}
               {error && (
-                <div className="p-3 rounded-lg bg-[rgba(248,113,113,0.08)] border border-[rgba(248,113,113,0.2)] text-sm text-[rgba(248,113,113,0.9)]">
+                <div className="p-3 rounded-lg bg-[rgba(168,56,54,0.08)] border border-[rgba(168,56,54,0.15)] text-sm text-[#a83836]">
                   {error}
                 </div>
               )}

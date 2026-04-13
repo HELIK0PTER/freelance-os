@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Plus, Trash2, MessageSquare, Phone, Mail, RefreshCw, Calendar, Zap } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { createCampaignActionEntry, deleteCampaignActionEntry } from '@/lib/actions/campaign-actions'
 import { ACTION_TYPES } from './constants'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -22,12 +22,12 @@ type ActionEntry = {
 }
 
 const TYPE_ICONS: Record<string, React.ReactNode> = {
-  note:    <MessageSquare size={12} />,
-  appel:   <Phone size={12} />,
-  email:   <Mail size={12} />,
-  relance: <RefreshCw size={12} />,
-  rdv:     <Calendar size={12} />,
-  autre:   <Zap size={12} />,
+  note:    <MaterialIcon name="chat" size={12} />,
+  appel:   <MaterialIcon name="phone" size={12} />,
+  email:   <MaterialIcon name="mail" size={12} />,
+  relance: <MaterialIcon name="refresh" size={12} />,
+  rdv:     <MaterialIcon name="calendar_today" size={12} />,
+  autre:   <MaterialIcon name="bolt" size={12} />,
 }
 
 const TYPE_COLORS: Record<string, string> = {
@@ -109,7 +109,7 @@ export function ActionLog({ campaignId, actions }: ActionLogProps) {
           disabled={submitting || !content.trim()}
           className="btn-glass btn-primary h-9 px-3 flex-shrink-0"
         >
-          <Plus size={14} />
+          <MaterialIcon name="add" size={14} />
         </button>
       </form>
 
@@ -164,7 +164,7 @@ export function ActionLog({ campaignId, actions }: ActionLogProps) {
                       className="btn-glass p-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity text-[var(--text-tertiary)] hover:text-[rgba(248,113,113,0.9)]"
                       title="Supprimer"
                     >
-                      <Trash2 size={12} />
+                      <MaterialIcon name="delete" size={12} />
                     </button>
                   </div>
                 </motion.div>

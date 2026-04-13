@@ -1,10 +1,7 @@
 "use client"
 
 import { useState, useMemo } from 'react'
-import {
-  MailOpen, Phone, Zap, Users, Target, Trophy,
-  Link2, Briefcase, Share2, CalendarDays, UserPlus, Globe,
-} from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import Link from 'next/link'
 
 const STATUS_DOT: Record<string, string> = {
@@ -34,16 +31,16 @@ const CATEGORY_OPTIONS = ['tous', ...CATEGORY_ORDER] as const
 
 function TypeIcon({ type }: { type: string | null }) {
   switch (type) {
-    case 'cold-email':    return <MailOpen size={16} className="text-blue-400" />
-    case 'cold-call':     return <Phone size={16} className="text-purple-400" />
-    case 'linkedin':      return <Link2 size={16} className="text-blue-500" />
-    case 'malt':          return <Briefcase size={16} className="text-orange-400" />
-    case 'reseau-social': return <Share2 size={16} className="text-pink-400" />
-    case 'evenement':     return <CalendarDays size={16} className="text-teal-400" />
-    case 'salon':         return <Users size={16} className="text-indigo-400" />
-    case 'referral':      return <UserPlus size={16} className="text-green-400" />
-    case 'site-web':      return <Globe size={16} className="text-cyan-400" />
-    default:              return <Zap size={16} className="text-amber-400" />
+    case 'cold-email':    return <MaterialIcon name="mail" size={16} className="text-blue-400" />
+    case 'cold-call':     return <MaterialIcon name="phone" size={16} className="text-purple-400" />
+    case 'linkedin':      return <MaterialIcon name="link" size={16} className="text-blue-500" />
+    case 'malt':          return <MaterialIcon name="work" size={16} className="text-orange-400" />
+    case 'reseau-social': return <MaterialIcon name="share" size={16} className="text-pink-400" />
+    case 'evenement':     return <MaterialIcon name="calendar_today" size={16} className="text-teal-400" />
+    case 'salon':         return <MaterialIcon name="group" size={16} className="text-indigo-400" />
+    case 'referral':      return <MaterialIcon name="person_add" size={16} className="text-green-400" />
+    case 'site-web':      return <MaterialIcon name="language" size={16} className="text-cyan-400" />
+    default:              return <MaterialIcon name="bolt" size={16} className="text-amber-400" />
   }
 }
 
@@ -134,19 +131,19 @@ function CampaignCard({ recherche, bgColor }: { recherche: Recherche; bgColor: s
             <span className="badge-glass text-[10px]">Vague {recherche.wave_number}</span>
           )}
           {recherche.success_method && (
-            <Trophy size={11} className="text-amber-400 flex-shrink-0" />
+            <MaterialIcon name="emoji_events" size={11} className="text-amber-400 flex-shrink-0" />
           )}
         </div>
         <div className="flex items-center gap-4 text-[11px] text-[var(--text-secondary)]">
           <span>{typeLabel(recherche.type)}</span>
           {recherche.target_count && (
             <span className="flex items-center gap-1">
-              <Target size={10} />
+              <MaterialIcon name="target" size={10} />
               {recherche.target_count} cibles
             </span>
           )}
           <span className="flex items-center gap-1">
-            <Users size={10} />
+            <MaterialIcon name="group" size={10} />
             {prospectsCount} prospect{prospectsCount > 1 ? 's' : ''}
           </span>
           {wonCount > 0 && (

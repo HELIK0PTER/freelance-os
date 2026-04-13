@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Plus, X } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { createCampaignAction } from '@/lib/actions/campaigns'
 import { useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -34,7 +34,7 @@ export function RechercheFormPanel() {
   return (
     <>
       <button onClick={() => setOpen(true)} className="btn-glass btn-primary">
-        <Plus size={16} /> Nouvelle recherche
+        <MaterialIcon name="add" size={16} /> Nouvelle recherche
       </button>
 
       <AnimatePresence>
@@ -64,7 +64,7 @@ export function RechercheFormPanel() {
               <div className="flex items-center justify-between px-6 py-5 border-b border-[var(--glass-border)]">
                 <h2 className="heading-section">Nouvelle recherche</h2>
                 <button onClick={() => setOpen(false)} className="btn-glass p-2 rounded-lg" aria-label="Fermer">
-                  <X size={16} />
+                  <MaterialIcon name="close" size={16} />
                 </button>
               </div>
 

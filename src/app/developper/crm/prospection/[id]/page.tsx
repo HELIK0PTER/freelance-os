@@ -5,7 +5,7 @@ import { getEntreprisesForSelect } from '@/lib/actions/entreprises'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { ProspectStatusPanel } from './prospect-status-panel'
-import { Mail, Building2, Calendar, Euro, Layers } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { CopyButton } from '@/components/ui/copy-button'
 
 export default async function ProspectDetailPage({
@@ -53,7 +53,7 @@ export default async function ProspectDetailPage({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           {prospect.email && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <Mail size={14} />
+              <MaterialIcon name="mail" size={14} />
               <a
                 href={`mailto:${prospect.email}`}
                 className="hover:text-[rgba(99,179,237,1)] transition-colors"
@@ -65,19 +65,19 @@ export default async function ProspectDetailPage({
           )}
           {prospect.company && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <Building2 size={14} />
+              <MaterialIcon name="business" size={14} />
               {prospect.company}
             </div>
           )}
           {prospect.estimated_budget && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <Euro size={14} />
+              <MaterialIcon name="euro" size={14} />
               {prospect.estimated_budget}
             </div>
           )}
           {prospect.follow_up_date && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <Calendar size={14} />
+              <MaterialIcon name="calendar_today" size={14} />
               Relance :{' '}
               {new Intl.DateTimeFormat('fr-FR', {
                 day: '2-digit',
@@ -93,7 +93,7 @@ export default async function ProspectDetailPage({
           )}
           {campaign && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <Layers size={14} />
+              <MaterialIcon name="layers" size={14} />
               <Link
                 href={`/developper/crm/prospection/recherche/${campaign.id}`}
                 className="hover:text-[rgba(99,179,237,1)] transition-colors"

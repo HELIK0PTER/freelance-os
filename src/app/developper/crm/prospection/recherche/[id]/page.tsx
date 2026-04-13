@@ -9,23 +9,20 @@ import { CampaignTools } from './campaign-tools'
 import { CampaignNotes } from './campaign-notes'
 import { ActionLog } from './action-log'
 import { CATEGORIES } from './constants'
-import {
-  MailOpen, Phone, Zap, Users, Target, Calendar,
-  Link2, Briefcase, Share2, CalendarDays, UserPlus, Globe,
-} from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 function TypeIcon({ type }: { type: string | null }) {
   switch (type) {
-    case 'cold-email':    return <MailOpen size={16} className="text-blue-400" />
-    case 'cold-call':     return <Phone size={16} className="text-purple-400" />
-    case 'linkedin':      return <Link2 size={16} className="text-blue-500" />
-    case 'malt':          return <Briefcase size={16} className="text-orange-400" />
-    case 'reseau-social': return <Share2 size={16} className="text-pink-400" />
-    case 'evenement':     return <CalendarDays size={16} className="text-teal-400" />
-    case 'salon':         return <Users size={16} className="text-indigo-400" />
-    case 'referral':      return <UserPlus size={16} className="text-green-400" />
-    case 'site-web':      return <Globe size={16} className="text-cyan-400" />
-    default:              return <Zap size={16} className="text-amber-400" />
+    case 'cold-email':    return <MaterialIcon name="mail" size={16} className="text-blue-400" />
+    case 'cold-call':     return <MaterialIcon name="phone" size={16} className="text-purple-400" />
+    case 'linkedin':      return <MaterialIcon name="link" size={16} className="text-blue-500" />
+    case 'malt':          return <MaterialIcon name="work" size={16} className="text-orange-400" />
+    case 'reseau-social': return <MaterialIcon name="share" size={16} className="text-pink-400" />
+    case 'evenement':     return <MaterialIcon name="calendar_today" size={16} className="text-teal-400" />
+    case 'salon':         return <MaterialIcon name="group" size={16} className="text-indigo-400" />
+    case 'referral':      return <MaterialIcon name="person_add" size={16} className="text-green-400" />
+    case 'site-web':      return <MaterialIcon name="language" size={16} className="text-cyan-400" />
+    default:              return <MaterialIcon name="bolt" size={16} className="text-amber-400" />
   }
 }
 
@@ -133,12 +130,12 @@ export default async function RechercheDetailPage({
           )}
           {recherche.target_count && (
             <div className="flex items-center gap-2">
-              <Target size={14} />
+              <MaterialIcon name="target" size={14} />
               {recherche.target_count} cibles
             </div>
           )}
           <div className="flex items-center gap-2">
-            <Calendar size={14} />
+            <MaterialIcon name="calendar_today" size={14} />
             {new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' }).format(
               new Date(recherche.created_at)
             )}
@@ -164,7 +161,7 @@ export default async function RechercheDetailPage({
       {/* Prospects list */}
       <div className="glass-card p-5">
         <h2 className="heading-section mb-4">
-          <Users size={14} className="inline mr-2 opacity-60" />
+          <MaterialIcon name="group" size={14} className="inline mr-2 opacity-60" />
           Prospects ({prospects.length})
         </h2>
         {prospects.length === 0 ? (

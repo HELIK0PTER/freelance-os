@@ -1,7 +1,9 @@
 'use client'
 
-import { useState } from 'react'
-import { UserPlus, Building2, User, Briefcase, ChevronDown } from 'lucide-react'
+import { createPortal } from 'react-dom'
+
+import { useState, useRef } from 'react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { convertProspectAction } from '@/lib/actions/prospects'
 import { useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -34,6 +36,15 @@ export function ConversionPanel({ prospect, entreprises }: ConversionPanelProps)
     prospect.company ? 'new' : 'existing'
   )
   const [showProject, setShowProject] = useState(false)
+  const [entrepriseSearch, setEntrepriseSearch] = useState('')
+  const [entrepriseId, setEntrepriseId] = useState('')
+  const [entrepriseDropdownOpen, setEntrepriseDropdownOpen] = useState(false)
+  const [dropdownRect, setDropdownRect] = useState<DOMRect | null>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  const filteredEntreprises = entreprises.filter((e) =>
+    e.name.toLowerCase().includes(entrepriseSearch.toLowerCase())
+  )
   const router = useRouter()
 
   const nameParts = prospect.name.split(' ')
@@ -68,7 +79,7 @@ export function ConversionPanel({ prospect, entreprises }: ConversionPanelProps)
         onClick={(e) => { e.preventDefault(); e.stopPropagation(); setOpen(true) }}
         className="mt-2 w-full btn-glass text-[11px] py-1.5 flex items-center justify-center gap-1.5 text-[rgba(52,211,153,0.9)] border border-[rgba(52,211,153,0.2)] hover:bg-[rgba(52,211,153,0.08)]"
       >
-        <UserPlus size={11} />
+        <MaterialIcon name="person_add" size={11} />
         Convertir en client
       </button>
 
@@ -98,7 +109,7 @@ export function ConversionPanel({ prospect, entreprises }: ConversionPanelProps)
           {/* SECTION 1: ENTREPRISE */}
           <div className="glass-card p-4 space-y-3">
             <div className="flex items-center gap-2 mb-1">
-              <Building2 size={14} className="text-blue-400" />
+              <MaterialIcon name="business" size={14} className="text-blue-400" />
               <span className="heading-section text-[13px]">Entreprise</span>
             </div>
 
@@ -155,18 +166,56 @@ export function ConversionPanel({ prospect, entreprises }: ConversionPanelProps)
             ) : (
               <div>
                 <label className="label-muted block mb-1">Sélectionner une entreprise</label>
-                <Select name="entreprise_id">
-                  <SelectTrigger className="glass-input h-9 w-full text-left text-sm">
-                    <SelectValue placeholder="Choisir..." />
-                  </SelectTrigger>
-                  <SelectContent className="glass-strong">
-                    {entreprises.map((e) => (
-                      <SelectItem key={e.id} value={e.id}>
-                        {e.name} {e.type ? `(${e.type})` : ''}
-                      </SelectItem>
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={entrepriseSearch}
+                  onChange={(e) => {
+                    setEntrepriseSearch(e.target.value)
+                    setEntrepriseId('')
+                    setEntrepriseDropdownOpen(true)
+                  }}
+                  onFocus={() => {
+                    setDropdownRect(inputRef.current?.getBoundingClientRect() ?? null)
+                    setEntrepriseDropdownOpen(true)
+                  }}
+                  onBlur={() => setTimeout(() => setEntrepriseDropdownOpen(false), 150)}
+                  className="glass-input text-sm w-full"
+                  placeholder="Rechercher une entreprise..."
+                  autoComplete="off"
+                />
+                <input type="hidden" name="entreprise_id" value={entrepriseId} />
+                {entrepriseDropdownOpen && filteredEntreprises.length > 0 && dropdownRect && createPortal(
+                  <div
+                    style={{
+                      position: 'fixed',
+                      top: dropdownRect.bottom + 4,
+                      left: dropdownRect.left,
+                      width: dropdownRect.width,
+                      zIndex: 9999,
+                    }}
+                    className="glass-strong rounded-xl max-h-[200px] overflow-y-auto shadow-lg"
+                  >
+                    {filteredEntreprises.map((e) => (
+                      <button
+                        key={e.id}
+                        type="button"
+                        onMouseDown={() => {
+                          setEntrepriseId(e.id)
+                          setEntrepriseSearch(e.name)
+                          setEntrepriseDropdownOpen(false)
+                        }}
+                        className="w-full text-left px-3 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--glass-bg-hover)] transition-colors first:rounded-t-xl last:rounded-b-xl"
+                      >
+                        {e.name}
+                        {e.type && (
+                          <span className="ml-1.5 text-[11px] text-[var(--text-tertiary)]">({e.type})</span>
+                        )}
+                      </button>
                     ))}
-                  </SelectContent>
-                </Select>
+                  </div>,
+                  document.body
+                )}
               </div>
             )}
           </div>
@@ -174,7 +223,7 @@ export function ConversionPanel({ prospect, entreprises }: ConversionPanelProps)
           {/* SECTION 2: CONTACT */}
           <div className="glass-card p-4 space-y-3">
             <div className="flex items-center gap-2 mb-1">
-              <User size={14} className="text-purple-400" />
+              <MaterialIcon name="person" size={14} className="text-purple-400" />
               <span className="heading-section text-[13px]">Contact</span>
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -206,7 +255,7 @@ export function ConversionPanel({ prospect, entreprises }: ConversionPanelProps)
           {/* SECTION 3: CLIENT */}
           <div className="glass-card p-4 space-y-3">
             <div className="flex items-center gap-2 mb-1">
-              <Briefcase size={14} className="text-teal-400" />
+              <MaterialIcon name="work" size={14} className="text-teal-400" />
               <span className="heading-section text-[13px]">Client</span>
             </div>
             <div>
@@ -231,7 +280,7 @@ export function ConversionPanel({ prospect, entreprises }: ConversionPanelProps)
               <textarea
                 name="client_notes"
                 defaultValue={`Converti depuis prospect: ${prospect.name}${prospect.notes ? `\n\n${prospect.notes}` : ''}`}
-                className="glass-input text-sm min-h-[60px]"
+                className="glass-input text-sm min-h-[120px]"
               />
             </div>
           </div>
@@ -243,7 +292,7 @@ export function ConversionPanel({ prospect, entreprises }: ConversionPanelProps)
               onClick={() => setShowProject(!showProject)}
               className="flex items-center gap-2 w-full text-left"
             >
-              <ChevronDown size={14} className={`transition-transform ${showProject ? 'rotate-180' : ''}`} />
+              <MaterialIcon name="expand_more" size={14} className={`transition-transform ${showProject ? 'rotate-180' : ''}`} />
               <span className="heading-section text-[13px]">Créer un projet</span>
               <span className="text-[10px] text-[var(--text-tertiary)] ml-auto">optionnel</span>
             </button>

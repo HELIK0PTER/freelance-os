@@ -4,7 +4,7 @@ import { getContact } from '@/lib/actions/contacts'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { StatCard } from '@/components/ui/StatCard'
-import { Mail, Phone, Building2, Ticket } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { CopyButton } from '@/components/ui/copy-button'
 
 export default async function ContactDetailPage({
@@ -52,7 +52,7 @@ export default async function ContactDetailPage({
         <h2 className="heading-section mb-4">Informations</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-            <Mail size={14} />
+            <MaterialIcon name="mail" size={14} />
             <a href={`mailto:${contact.email}`} className="hover:text-[rgba(99,179,237,1)] transition-colors">
               {contact.email}
             </a>
@@ -60,7 +60,7 @@ export default async function ContactDetailPage({
           </div>
           {contact.phone && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <Phone size={14} />
+              <MaterialIcon name="phone" size={14} />
               <a href={`tel:${contact.phone}`} className="hover:text-[rgba(99,179,237,1)] transition-colors">
                 {contact.phone}
               </a>
@@ -69,7 +69,7 @@ export default async function ContactDetailPage({
           )}
           {client && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <Building2 size={14} />
+              <MaterialIcon name="business" size={14} />
               <Link
                 href={`/developper/crm/clients/${client.id}`}
                 className="hover:text-[rgba(99,179,237,1)] transition-colors"
@@ -97,7 +97,7 @@ export default async function ContactDetailPage({
                 className="flex items-center justify-between p-3 rounded-lg hover:bg-[var(--glass-bg-hover)] transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <Ticket size={14} className="text-[var(--text-tertiary)] flex-shrink-0" />
+                  <MaterialIcon name="confirmation_number" size={14} className="text-[var(--text-tertiary)] flex-shrink-0" />
                   <span className="text-[var(--text-primary)] text-sm">{ticket.title}</span>
                 </div>
                 <div className="flex items-center gap-3 flex-shrink-0">

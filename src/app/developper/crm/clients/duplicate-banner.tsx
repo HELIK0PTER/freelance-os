@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { AlertTriangle, ChevronDown, ChevronUp, Merge, X, Loader2, Check } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { useRouter } from 'next/navigation'
 import type { DuplicateCandidate } from '@/lib/actions/clients'
 import { mergeClientsAction, ignoreDuplicateAction } from '@/lib/actions/clients'
@@ -56,16 +56,16 @@ export function DuplicateBanner({ duplicates: initialDuplicates }: DuplicateBann
       >
         <div className="flex items-center gap-3">
           <div className="p-1.5 rounded-lg bg-[rgba(255,159,10,0.12)]">
-            <AlertTriangle size={16} className="text-[rgba(255,159,10,0.85)]" />
+            <MaterialIcon name="warning" size={16} className="text-[rgba(255,159,10,0.85)]" />
           </div>
           <span className="text-sm font-medium text-[var(--text-primary)]">
             {duplicates.length} doublon{duplicates.length > 1 ? 's' : ''} potentiel{duplicates.length > 1 ? 's' : ''} détecté{duplicates.length > 1 ? 's' : ''}
           </span>
         </div>
         {isExpanded ? (
-          <ChevronUp size={16} className="text-[var(--text-secondary)]" />
+          <MaterialIcon name="expand_less" size={16} className="text-[var(--text-secondary)]" />
         ) : (
-          <ChevronDown size={16} className="text-[var(--text-secondary)]" />
+          <MaterialIcon name="expand_more" size={16} className="text-[var(--text-secondary)]" />
         )}
       </button>
 
@@ -121,7 +121,7 @@ export function DuplicateBanner({ duplicates: initialDuplicates }: DuplicateBann
                               disabled={isPending}
                               className="btn-glass text-[11px] px-2.5 py-1.5 flex items-center gap-1 hover:bg-[rgba(52,211,153,0.1)] hover:border-[rgba(52,211,153,0.3)] transition-all"
                             >
-                              {isPending ? <Loader2 size={12} className="animate-spin" /> : <Check size={12} />}
+                              {isPending ? <MaterialIcon name="progress_activity" size={12} className="animate-spin" /> : <MaterialIcon name="check" size={12} />}
                               {d.clientA.name}
                             </button>
                             <button
@@ -129,14 +129,14 @@ export function DuplicateBanner({ duplicates: initialDuplicates }: DuplicateBann
                               disabled={isPending}
                               className="btn-glass text-[11px] px-2.5 py-1.5 flex items-center gap-1 hover:bg-[rgba(52,211,153,0.1)] hover:border-[rgba(52,211,153,0.3)] transition-all"
                             >
-                              {isPending ? <Loader2 size={12} className="animate-spin" /> : <Check size={12} />}
+                              {isPending ? <MaterialIcon name="progress_activity" size={12} className="animate-spin" /> : <MaterialIcon name="check" size={12} />}
                               {d.clientB.name}
                             </button>
                             <button
                               onClick={() => setMergingPair(null)}
                               className="p-1 rounded-full hover:bg-[var(--glass-bg-hover)] text-[var(--text-tertiary)]"
                             >
-                              <X size={12} />
+                              <MaterialIcon name="close" size={12} />
                             </button>
                           </div>
                         ) : (
@@ -145,15 +145,15 @@ export function DuplicateBanner({ duplicates: initialDuplicates }: DuplicateBann
                               onClick={() => setMergingPair(pairKey(d))}
                               className="btn-glass text-[11px] px-2.5 py-1.5 flex items-center gap-1.5 hover:bg-[rgba(99,179,237,0.1)] hover:border-[rgba(99,179,237,0.3)] transition-all"
                             >
-                              <Merge size={12} />
+                              <MaterialIcon name="merge" size={12} />
                               Fusionner
                             </button>
                             <button
                               onClick={() => handleIgnore(d)}
                               disabled={isPending}
-                              className="btn-glass text-[11px] px-2.5 py-1.5 flex items-center gap-1.5 hover:bg-[rgba(248,113,113,0.1)] hover:border-[rgba(248,113,113,0.3)] transition-all text-[var(--text-secondary)]"
+                              className="btn-glass text-[11px] px-2.5 py-1.5 flex items-center gap-1.5 hover:bg-[rgba(168,56,54,0.08)] hover:border-[rgba(168,56,54,0.3)] transition-all text-[var(--text-secondary)]"
                             >
-                              <X size={12} />
+                              <MaterialIcon name="close" size={12} />
                               Ignorer
                             </button>
                           </>

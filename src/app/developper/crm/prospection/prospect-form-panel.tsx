@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { createProspectAction } from '@/lib/actions/prospects'
 import { useRouter } from 'next/navigation'
 import { SidePanel } from '@/components/ui/side-panel'
@@ -46,7 +46,7 @@ export function ProspectFormPanel() {
   return (
     <>
       <button onClick={() => setOpen(true)} className="btn-glass btn-primary">
-        <Plus size={16} /> Nouveau prospect
+        <MaterialIcon name="add" size={16} /> Nouveau prospect
       </button>
 
       <SidePanel

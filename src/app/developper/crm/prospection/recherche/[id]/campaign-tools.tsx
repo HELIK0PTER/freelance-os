@@ -2,10 +2,7 @@
 
 import { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
-import {
-  Copy, Check, Upload, FileText, Zap, Globe, Search, Phone,
-  MailOpen, MessageSquare, Users, UserPlus, Share2, CalendarDays, Briefcase,
-} from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { importProspectsFromCSV } from '@/lib/actions/prospect-import'
 import { TYPE_TO_SOURCE } from './constants'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -35,7 +32,7 @@ function CopyCard({ title, content }: { title: string; content: string }) {
           className="btn-glass p-1.5 rounded-lg text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
           title="Copier"
         >
-          {copied ? <Check size={13} className="text-[rgba(52,211,153,0.9)]" /> : <Copy size={13} />}
+          {copied ? <MaterialIcon name="check" size={13} className="text-[rgba(52,211,153,0.9)]" /> : <MaterialIcon name="content_copy" size={13} />}
         </button>
       </div>
       <p className="text-xs text-[var(--text-secondary)] whitespace-pre-wrap leading-relaxed">
@@ -258,16 +255,16 @@ Si vous avez d'autres contacts qui pourraient avoir besoin de [service], n'hési
 function TypeHeaderIcon({ type }: { type: string | null }) {
   const cls = "text-[var(--text-secondary)]"
   switch (type) {
-    case 'cold-email':    return <MailOpen size={16} className={cls} />
-    case 'cold-call':     return <Phone size={16} className={cls} />
-    case 'linkedin':      return <MessageSquare size={16} className={cls} />
-    case 'malt':          return <Briefcase size={16} className={cls} />
-    case 'reseau-social': return <Share2 size={16} className={cls} />
-    case 'evenement':     return <CalendarDays size={16} className={cls} />
-    case 'salon':         return <Users size={16} className={cls} />
-    case 'referral':      return <UserPlus size={16} className={cls} />
-    case 'site-web':      return <Globe size={16} className={cls} />
-    default:              return <Zap size={16} className={cls} />
+    case 'cold-email':    return <MaterialIcon name="mark_email_read" size={16} className={cls} />
+    case 'cold-call':     return <MaterialIcon name="phone" size={16} className={cls} />
+    case 'linkedin':      return <MaterialIcon name="chat" size={16} className={cls} />
+    case 'malt':          return <MaterialIcon name="work" size={16} className={cls} />
+    case 'reseau-social': return <MaterialIcon name="share" size={16} className={cls} />
+    case 'evenement':     return <MaterialIcon name="calendar_today" size={16} className={cls} />
+    case 'salon':         return <MaterialIcon name="group" size={16} className={cls} />
+    case 'referral':      return <MaterialIcon name="person_add" size={16} className={cls} />
+    case 'site-web':      return <MaterialIcon name="language" size={16} className={cls} />
+    default:              return <MaterialIcon name="bolt" size={16} className={cls} />
   }
 }
 
@@ -367,7 +364,7 @@ function CSVImportSection({ campaignId, campaignType }: { campaignId: string; ca
     <div className="space-y-3">
       {/* Dropzone */}
       <label className="glass rounded-xl p-6 border-2 border-dashed border-[var(--glass-border)] hover:border-[rgba(99,179,237,0.3)] cursor-pointer flex flex-col items-center gap-2 transition-colors">
-        <Upload size={20} className="text-[var(--text-tertiary)]" />
+        <MaterialIcon name="upload" size={20} className="text-[var(--text-tertiary)]" />
         <span className="text-sm text-[var(--text-secondary)]">Cliquez ou déposez un fichier CSV</span>
         <span className="text-[10px] text-[var(--text-tertiary)]">Colonnes attendues : nom, email, entreprise (séparateur , ou ;)</span>
         <input
@@ -391,7 +388,7 @@ function CSVImportSection({ campaignId, campaignType }: { campaignId: string; ca
             <div className="glass rounded-xl p-4 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <FileText size={14} className="text-[var(--text-secondary)]" />
+                  <MaterialIcon name="description" size={14} className="text-[var(--text-secondary)]" />
                   <span className="text-sm font-medium text-[var(--text-primary)]">Aperçu</span>
                   <span className="badge-glass text-[10px]">{preview.length} prospect{preview.length > 1 ? 's' : ''}</span>
                 </div>
@@ -457,9 +454,9 @@ function CSVImportSection({ campaignId, campaignType }: { campaignId: string; ca
 
 function IntegrationsSection() {
   const services = [
-    { icon: Globe, name: 'Hunter.io', desc: 'Recherche d\'emails par nom de domaine' },
-    { icon: Search, name: 'Apollo.io', desc: 'Base de données prospection B2B (275M+ contacts)' },
-    { icon: Phone, name: 'Lusha', desc: 'Enrichissement de numéros de téléphone' },
+    { icon: 'language', name: 'Hunter.io', desc: 'Recherche d\'emails par nom de domaine' },
+    { icon: 'search', name: 'Apollo.io', desc: 'Base de données prospection B2B (275M+ contacts)' },
+    { icon: 'phone', name: 'Lusha', desc: 'Enrichissement de numéros de téléphone' },
   ]
 
   return (
@@ -467,7 +464,7 @@ function IntegrationsSection() {
       {services.map((svc) => (
         <div key={svc.name} className="glass rounded-xl p-4 flex items-center gap-4 opacity-60">
           <div className="glass rounded-lg p-2.5 flex-shrink-0">
-            <svc.icon size={16} className="text-[var(--text-secondary)]" />
+            <MaterialIcon name={svc.icon} size={16} className="text-[var(--text-secondary)]" />
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
@@ -507,7 +504,7 @@ export function CampaignTools({ campaignId, campaignType }: CampaignToolsProps) 
       {/* Section B: CSV Import */}
       <div className="glass-card p-5">
         <div className="flex items-center gap-2 mb-4">
-          <Upload size={16} className="text-[var(--text-secondary)]" />
+          <MaterialIcon name="upload" size={16} className="text-[var(--text-secondary)]" />
           <h2 className="heading-section">Importer des prospects (CSV)</h2>
         </div>
         <CSVImportSection campaignId={campaignId} campaignType={campaignType} />
@@ -516,7 +513,7 @@ export function CampaignTools({ campaignId, campaignType }: CampaignToolsProps) 
       {/* Section C: Integrations */}
       <div className="glass-card p-5">
         <div className="flex items-center gap-2 mb-4">
-          <Zap size={16} className="text-[var(--text-secondary)]" />
+          <MaterialIcon name="bolt" size={16} className="text-[var(--text-secondary)]" />
           <h2 className="heading-section">Enrichissement & intégrations</h2>
         </div>
         <IntegrationsSection />

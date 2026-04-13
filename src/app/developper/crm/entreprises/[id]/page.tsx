@@ -4,7 +4,7 @@ import { getEntreprise } from '@/lib/actions/entreprises'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { StatCard } from '@/components/ui/StatCard'
 import { StatusBadge } from '@/components/ui/StatusBadge'
-import { Globe, Mail, Phone, MapPin, FileText, Users, FolderKanban } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 export default async function EntrepriseDetailPage({
   params,
@@ -56,7 +56,7 @@ export default async function EntrepriseDetailPage({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           {entreprise.website && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <Globe size={14} className="flex-shrink-0 opacity-50" />
+              <MaterialIcon name="language" size={14} className="flex-shrink-0 opacity-50" />
               <a
                 href={entreprise.website.startsWith('http') ? entreprise.website : `https://${entreprise.website}`}
                 target="_blank"
@@ -69,7 +69,7 @@ export default async function EntrepriseDetailPage({
           )}
           {entreprise.email && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <Mail size={14} className="flex-shrink-0 opacity-50" />
+              <MaterialIcon name="mail" size={14} className="flex-shrink-0 opacity-50" />
               <a href={`mailto:${entreprise.email}`} className="hover:text-[var(--text-primary)] transition-colors">
                 {entreprise.email}
               </a>
@@ -77,7 +77,7 @@ export default async function EntrepriseDetailPage({
           )}
           {entreprise.phone && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <Phone size={14} className="flex-shrink-0 opacity-50" />
+              <MaterialIcon name="phone" size={14} className="flex-shrink-0 opacity-50" />
               <a href={`tel:${entreprise.phone}`} className="hover:text-[var(--text-primary)] transition-colors">
                 {entreprise.phone}
               </a>
@@ -85,13 +85,13 @@ export default async function EntrepriseDetailPage({
           )}
           {entreprise.address && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <MapPin size={14} className="flex-shrink-0 opacity-50" />
+              <MaterialIcon name="location_on" size={14} className="flex-shrink-0 opacity-50" />
               <span>{entreprise.address}</span>
             </div>
           )}
           {entreprise.siret && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <FileText size={14} className="flex-shrink-0 opacity-50" />
+              <MaterialIcon name="description" size={14} className="flex-shrink-0 opacity-50" />
               <span>SIRET: {entreprise.siret}</span>
             </div>
           )}
@@ -107,7 +107,7 @@ export default async function EntrepriseDetailPage({
       {/* Clients liés */}
       <div className="glass-card p-5">
         <h2 className="heading-section mb-4">
-          <Users size={14} className="inline mr-2 opacity-60" />
+          <MaterialIcon name="group" size={14} className="inline mr-2 opacity-60" />
           Clients ({clients.length})
         </h2>
         {clients.length === 0 ? (
@@ -126,11 +126,11 @@ export default async function EntrepriseDetailPage({
                   <span className="text-[var(--text-primary)] font-medium text-sm">{client.name}</span>
                   <div className="flex items-center gap-3 text-[11px] text-[var(--text-tertiary)]">
                     <span className="flex items-center gap-1">
-                      <Users size={9} />
+                      <MaterialIcon name="group" size={9} />
                       {Array.isArray(client.contacts) ? client.contacts.length : 0} contacts
                     </span>
                     <span className="flex items-center gap-1">
-                      <FolderKanban size={9} />
+                      <MaterialIcon name="view_kanban" size={9} />
                       {Array.isArray(client.projects) ? client.projects.length : 0} projets
                     </span>
                   </div>

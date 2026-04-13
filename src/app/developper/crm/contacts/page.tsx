@@ -5,7 +5,7 @@ import { PageHeader } from '@/components/ui/PageHeader'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { GlassTable } from '@/components/ui/GlassTable'
 import { ContactFormPanel } from './contact-form-panel'
-import { Mail, Phone } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { CopyButton } from '@/components/ui/copy-button'
 
 export default async function ContactsPage() {
@@ -48,7 +48,7 @@ export default async function ContactsPage() {
               header: 'Email',
               render: (contact) => (
                 <span className="flex items-center gap-1.5 text-[var(--text-secondary)]">
-                  <Mail size={13} /> {contact.email}
+                  <MaterialIcon name="mail" size={13} /> {contact.email}
                   <CopyButton value={contact.email} />
                 </span>
               ),
@@ -59,7 +59,7 @@ export default async function ContactsPage() {
               render: (contact) =>
                 contact.phone ? (
                   <span className="flex items-center gap-1.5 text-[var(--text-secondary)]">
-                    <Phone size={13} /> {contact.phone}
+                    <MaterialIcon name="phone" size={13} /> {contact.phone}
                     <CopyButton value={contact.phone} />
                   </span>
                 ) : (

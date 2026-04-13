@@ -4,7 +4,7 @@ import { getClient, getClientsForMerge } from '@/lib/actions/clients'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { StatCard } from '@/components/ui/StatCard'
-import { Globe, Mail, Phone, User } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 import { CopyButton } from '@/components/ui/copy-button'
 import { MergeClientPanel } from './merge-client-panel'
 
@@ -64,12 +64,12 @@ export default async function ClientDetailPage({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           {client.type && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <User size={14} /> {client.type}
+              <MaterialIcon name="person" size={14} /> {client.type}
             </div>
           )}
           {client.website && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <Globe size={14} />
+              <MaterialIcon name="language" size={14} />
               <a href={client.website} target="_blank" rel="noopener noreferrer" className="hover:text-[rgba(99,179,237,1)] transition-colors">
                 {client.website.replace(/^https?:\/\//, '')}
               </a>
@@ -78,7 +78,7 @@ export default async function ClientDetailPage({
           )}
           {client.company_email && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <Mail size={14} />
+              <MaterialIcon name="mail" size={14} />
               <a href={`mailto:${client.company_email}`} className="hover:text-[rgba(99,179,237,1)] transition-colors">
                 {client.company_email}
               </a>
@@ -87,7 +87,7 @@ export default async function ClientDetailPage({
           )}
           {client.preferred_network && (
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <Phone size={14} /> {client.preferred_network}
+              <MaterialIcon name="phone" size={14} /> {client.preferred_network}
               {client.communication_link && (
                 <a 
                   href={client.communication_link} 
@@ -133,8 +133,8 @@ export default async function ClientDetailPage({
                   )}
                 </div>
                 <div className="flex items-center gap-4 text-sm text-[var(--text-secondary)]">
-                  <span className="flex items-center gap-1"><Mail size={12} /> {contact.email} <CopyButton value={contact.email} size={11} /></span>
-                  {contact.phone && <span className="flex items-center gap-1"><Phone size={12} /> {contact.phone} <CopyButton value={contact.phone} size={11} /></span>}
+                  <span className="flex items-center gap-1"><MaterialIcon name="mail" size={12} /> {contact.email} <CopyButton value={contact.email} size={11} /></span>
+                  {contact.phone && <span className="flex items-center gap-1"><MaterialIcon name="phone" size={12} /> {contact.phone} <CopyButton value={contact.phone} size={11} /></span>}
                 </div>
               </div>
             ))}
@@ -179,7 +179,7 @@ export default async function ClientDetailPage({
           <div className="glass-card overflow-hidden">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-[rgba(255,255,255,0.05)]">
+                <tr className="border-b border-[rgba(0,0,0,0.04)]">
                   <th className="label-muted px-4 py-2">Type</th>
                   <th className="label-muted px-4 py-2">Montant</th>
                   <th className="label-muted px-4 py-2">Statut</th>
@@ -188,7 +188,7 @@ export default async function ClientDetailPage({
               </thead>
               <tbody>
                 {finances.map((f: { id: string; type: string | null; amount: number | null; status: string | null; issued_at: string | null }) => (
-                  <tr key={f.id} className="border-b border-[rgba(255,255,255,0.03)]">
+                  <tr key={f.id} className="border-b border-[rgba(0,0,0,0.04)]">
                     <td className="px-4 py-2 text-[var(--text-primary)]">{f.type ?? '—'}</td>
                     <td className="px-4 py-2 text-[var(--text-primary)]">{f.amount?.toLocaleString('fr-FR')} €</td>
                     <td className="px-4 py-2"><StatusBadge status={f.status} /></td>

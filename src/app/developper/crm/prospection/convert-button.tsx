@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { updateProspectStatusAction } from '@/lib/actions/prospects'
-import { UserPlus, Loader2 } from 'lucide-react'
+import { MaterialIcon } from '@/components/ui/MaterialIcon'
 
 interface ConvertButtonProps {
   prospectId: string
@@ -29,9 +29,9 @@ export function ConvertButton({ prospectId, prospectName }: ConvertButtonProps) 
       className="mt-2 w-full btn-glass text-[11px] py-1.5 flex items-center justify-center gap-1.5 text-[rgba(52,211,153,0.9)] border border-[rgba(52,211,153,0.2)] hover:bg-[rgba(52,211,153,0.08)]"
     >
       {loading ? (
-        <Loader2 size={11} className="animate-spin" />
+        <MaterialIcon name="progress_activity" size={11} className="animate-spin" />
       ) : (
-        <UserPlus size={11} />
+        <MaterialIcon name="person_add" size={11} />
       )}
       Créer fiche client
     </button>
